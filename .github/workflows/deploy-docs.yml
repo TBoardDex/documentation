@@ -23,13 +23,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build docusaurus
+      - name: Build full bilingual documentation
         run: npm run build
 
-      - name: Upload build artifacts
+      - name: Upload documentation build
         uses: actions/upload-artifact@v4
         with:
-          name: docusaurus-build
+          name: docs-build
           path: build/
           retention-days: 1
 
@@ -38,11 +38,11 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Download build artifacts
+      - name: Download documentation build
         uses: actions/download-artifact@v4
         with:
-          name: docusaurus-build
-          path: build/
+          name: docs-build
+          path: build
 
       - name: Rsync deploy EN
         uses: burnett01/rsync-deployments@7.1.0
@@ -59,17 +59,17 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Download build artifacts
+      - name: Download documentation build
         uses: actions/download-artifact@v4
         with:
-          name: docusaurus-build
-          path: build/
+          name: docs-build
+          path: build
 
       - name: Rsync deploy CN
         uses: burnett01/rsync-deployments@7.1.0
         with:
-          switches: -avz --delete
-          path: build/zh/
+          switches: -avz --delete --chown=1000:1000
+          path: build/
           remote_path: ${{ secrets.CN_WEB_PATH }}
           remote_host: ${{ secrets.CN_SSH_HOST }}
           remote_user: ${{ secrets.CN_SSH_USER }}

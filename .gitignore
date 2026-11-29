@@ -3,6 +3,8 @@
 
 # Production
 /build
+/build-en
+/build-zh
 
 # Generated files
 .docusaurus

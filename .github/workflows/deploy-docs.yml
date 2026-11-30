@@ -65,6 +65,25 @@ jobs:
           name: docs-build
           path: build
 
+      - name: Redirect CN root to Chinese documentation
+        run: |
+          cat > build/index.html <<'HTML'
+          <!doctype html>
+          <html lang="zh-CN">
+            <head>
+              <meta charset="utf-8">
+              <meta http-equiv="refresh" content="0; url=/zh/">
+              <meta name="robots" content="noindex">
+              <link rel="canonical" href="https://docs.tboard.cn/zh/">
+              <title>TBoard 文档</title>
+            </head>
+            <body>
+              <p>正在进入 TBoard 中文文档…</p>
+              <script>window.location.replace('/zh/');</script>
+            </body>
+          </html>
+          HTML
+
       - name: Rsync deploy CN
         uses: burnett01/rsync-deployments@7.1.0
         with:

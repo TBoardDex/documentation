@@ -19,6 +19,13 @@ const WWW_CHINA = 'https://www.tboard.cn';
 const FORUM_URL = 'https://forum.tboard.org';
 const ORG_URL = 'https://github.com/TBoardDex';
 
+// The two static deployments are independent: the overseas build keeps English
+// at root and Chinese under /zh/; the China build keeps Chinese at root and
+// English under /en/.
+const TARGET_SITE = process.env.TARGET_SITE === 'cn' ? 'cn' : 'org';
+const IS_CN_TARGET = TARGET_SITE === 'cn';
+const SITE_URL = IS_CN_TARGET ? CN_SITE_URL : EN_SITE_URL;
+
 // Docusaurus appends " | <site title>" to every page title. The landing page
 // therefore carries an empty doc title, so the browser tab shows the brand once
 // instead of "TBoard Documentation | TBoard Documentation". Site title, tagline
@@ -36,7 +43,7 @@ const config = {
   tagline: SITE_TAGLINE,
   favicon: 'img/favicon.svg',
 
-  url: IS_ZH ? CN_SITE_URL : EN_SITE_URL,
+  url: SITE_URL,
   baseUrl: '/',
   organizationName: 'TBoardDex',
   projectName: 'documentation',
@@ -44,6 +51,7 @@ const config = {
   onBrokenMarkdownLinks: 'warn',
 
   customFields: {
+    targetSite: TARGET_SITE,
     cnSiteUrl: CN_SITE_URL,
     wwwOverseas: WWW_OVERSEAS,
     wwwChina: WWW_CHINA,
@@ -51,11 +59,17 @@ const config = {
   },
 
   i18n: {
-    defaultLocale: 'en',
-    locales: ['en', 'zh'],
+    defaultLocale: IS_CN_TARGET ? 'zh' : 'en',
+    locales: IS_CN_TARGET ? ['zh', 'en'] : ['en', 'zh'],
     localeConfigs: {
-      en: { label: 'English', htmlLang: 'en' },
-      zh: { label: '简体中文', htmlLang: 'zh-CN' },
+      en: {
+        label: 'English',
+        htmlLang: 'en',
+      },
+      zh: {
+        label: '简体中文',
+        htmlLang: 'zh-CN',
+      },
     },
   },
 

@@ -23,14 +23,28 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build full bilingual documentation
-        run: npm run build
+      - name: Build overseas documentation
+        env:
+          TARGET_SITE: org
+        run: npm run build -- --out-dir build-org
 
-      - name: Upload documentation build
+      - name: Build China documentation
+        env:
+          TARGET_SITE: cn
+        run: npm run build -- --out-dir build-cn
+
+      - name: Upload overseas documentation build
         uses: actions/upload-artifact@v4
         with:
-          name: docs-build
-          path: build/
+          name: docs-org
+          path: build-org/
+          retention-days: 1
+
+      - name: Upload China documentation build
+        uses: actions/upload-artifact@v4
+        with:
+          name: docs-cn
+          path: build-cn/
           retention-days: 1
 
   deploy-en:
@@ -38,10 +52,10 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Download documentation build
+      - name: Download overseas documentation build
         uses: actions/download-artifact@v4
         with:
-          name: docs-build
+          name: docs-org
           path: build
 
       - name: Rsync deploy EN
@@ -55,34 +69,15 @@ jobs:
           remote_key: ${{ secrets.SSH_PRIVATE_KEY }}
 
   deploy-cn:
-    needs: deploy-en
+    needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Download documentation build
+      - name: Download China documentation build
         uses: actions/download-artifact@v4
         with:
-          name: docs-build
+          name: docs-cn
           path: build
-
-      - name: Redirect CN root to Chinese documentation
-        run: |
-          cat > build/index.html <<'HTML'
-          <!doctype html>
-          <html lang="zh-CN">
-            <head>
-              <meta charset="utf-8">
-              <meta http-equiv="refresh" content="0; url=/zh/">
-              <meta name="robots" content="noindex">
-              <link rel="canonical" href="https://docs.tboard.cn/zh/">
-              <title>TBoard 文档</title>
-            </head>
-            <body>
-              <p>正在进入 TBoard 中文文档…</p>
-              <script>window.location.replace('/zh/');</script>
-            </body>
-          </html>
-          HTML
 
       - name: Rsync deploy CN
         uses: burnett01/rsync-deployments@7.1.0

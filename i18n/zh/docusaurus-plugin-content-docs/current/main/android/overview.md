@@ -22,6 +22,6 @@ slug: "/android"
 
 ## 相关页面
 
-- [快速上手](/zh/quick-start) —— 端到端首次配置流程。
-- [板卡规格](/zh/tboard-r5a) —— 板卡参数与引脚定义。
-- [资料下载](/zh/downloads) —— 镜像、SDK 与设计文件。
+- [快速上手](./quick-start) —— 端到端首次配置流程。
+- [板卡规格](./tboard-r5a) —— 板卡参数与引脚定义。
+- [资料下载](./downloads) —— 镜像、SDK 与设计文件。

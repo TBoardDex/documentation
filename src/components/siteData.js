@@ -205,11 +205,16 @@ export const NAV_ICONS = {
 };
 
 export function useTBoard() {
-  const { i18n } = useDocusaurusContext();
+  const { i18n, siteConfig } = useDocusaurusContext();
   const locale = i18n.currentLocale === 'zh' ? 'zh' : 'en';
+  const targetSite = siteConfig.customFields.targetSite;
+  const prefix =
+    locale === 'zh'
+      ? targetSite === 'cn' ? '' : '/zh'
+      : targetSite === 'cn' ? '/en' : '';
   return {
     locale,
-    prefix: locale === 'zh' ? '/zh' : '',
+    prefix,
     t: COPY[locale],
     paths: PATHS.map((p) => ({ ...p, label: p[locale][0], desc: p[locale][1], count: p[locale][2] })),
     quickGroups: QUICK_GROUPS.map((g) => ({

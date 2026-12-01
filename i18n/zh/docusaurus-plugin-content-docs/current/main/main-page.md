@@ -20,25 +20,25 @@ import HomeShowcase from '@site/src/components/HomeShowcase';
 
 第一次接触这块板？按顺序看下面几步：
 
-1. [R5A（RK3588S）快速上手](/zh/quick-start) —— 板卡介绍与引导式上手路径。
-2. [资料下载](/zh/downloads) —— 按板卡硬件版本选择镜像、SDK 与设计文件。
-3. [镜像烧录](/zh/flashing) 与 [首次上电](/zh/first-boot) —— Maskrom / Loader 烧录，再看串口与启动日志。
+1. [R5A（RK3588S）快速上手](./quick-start) —— 板卡介绍与引导式上手路径。
+2. [资料下载](./downloads) —— 按板卡硬件版本选择镜像、SDK 与设计文件。
+3. [镜像烧录](./flashing) 与 [首次上电](./first-boot) —— Maskrom / Loader 烧录，再看串口与启动日志。
 
-[R5A（RK3588S）](/zh/tboard-r5a) 板卡页集中收录全部硬件规格、连接器与引脚定义。
+[R5A（RK3588S）](./tboard-r5a) 板卡页集中收录全部硬件规格、连接器与引脚定义。
 
 ## 文档一览
 
 | 分区 | 内容 |
 | --- | --- |
-| [快速上手](/zh/quick-start) | 按板卡组织的简短流程：介绍、装配、固件下载、烧录、首次上电与基础编译 |
-| [开发板](/zh/tboard-r5a) | 规格参数、连接器、引脚定义与机械尺寸 |
-| [资料下载](/zh/downloads) | 各板卡的硬件设计文件、固件与系统镜像、SDK 源码、工具 |
-| [通用](/zh/common) | 文档约定、共用资料与常见故障排查 |
-| [外围配件](/zh/accessories) | 显示屏、摄像头模组、散热件、扩展板与电源适配器 |
-| [Linux](/zh/linux) | Linux 镜像、系统配置与平台服务 |
-| [Android](/zh/android) | Android 镜像、烧录与平台定制 |
-| [其他](/zh/others) | 网络、远程桌面、软件源、文件互传与板卡信息查询 |
-| [许可协议](/zh/licenses/software) | 软件与硬件开源许可条款 |
+| [快速上手](./quick-start) | 按板卡组织的简短流程：介绍、装配、固件下载、烧录、首次上电与基础编译 |
+| [开发板](./tboard-r5a) | 规格参数、连接器、引脚定义与机械尺寸 |
+| [资料下载](./downloads) | 各板卡的硬件设计文件、固件与系统镜像、SDK 源码、工具 |
+| [通用](./common) | 文档约定、共用资料与常见故障排查 |
+| [外围配件](./accessories) | 显示屏、摄像头模组、散热件、扩展板与电源适配器 |
+| [Linux](./linux) | Linux 镜像、系统配置与平台服务 |
+| [Android](./android) | Android 镜像、烧录与平台定制 |
+| [其他](./others) | 网络、远程桌面、软件源、文件互传与板卡信息查询 |
+| [许可协议](./licenses/software) | 软件与硬件开源许可条款 |
 
 通用、外围配件、Linux、Android 与其他分区正在逐步补充，完整页面请见左侧导航栏。
 

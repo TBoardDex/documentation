@@ -3,6 +3,8 @@
 
 # Production
 /build
+/build-org
+/build-cn
 /build-en
 /build-zh
 

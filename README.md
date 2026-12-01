@@ -18,7 +18,7 @@ mirror).
 npm ci
 npm run start                  # English, http://localhost:3000
 npm run start -- --locale zh   # Chinese, http://localhost:3000/zh/
-npm run build                  # produces build/ and build/zh/
+npm run build -- --out-dir build-org   # overseas target; repeat for build-cn with TARGET_SITE=cn
 npm run serve                  # preview the production build
 ```
 
@@ -75,8 +75,8 @@ Conventions:
 repository owner on GitHub. A push to `main` builds and rsyncs:
 
 ```
-build/     --> docs.tboard.org
-build/zh/  --> docs.tboard.cn
+build-org/  --> docs.tboard.org  (English at root, Chinese under /zh/)
+build-cn/   --> docs.tboard.cn   (Chinese at root, English under /en/)
 ```
 
 Because the workflow uses `rsync --delete`, only push `main` when the content

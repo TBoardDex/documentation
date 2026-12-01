@@ -1,7 +1,7 @@
 ---
 title: "外围配件"
 sidebar_label: "概览"
-sidebar_position: 1
+sidebar_position: 5
 slug: "/accessories"
 ---
 
@@ -24,8 +24,8 @@ slug: "/accessories"
 
 ## 相关页面
 
-- [快速上手](/zh/quick-start) —— 端到端首次配置流程。
-- [开发板](/zh/tboard-r5a) —— 板卡连接器与引脚定义。
-- [资料下载](/zh/downloads) —— 设计文件、镜像与工具。
-- [通用](/zh/common) —— 文档约定与共用资料。
+- [快速上手](./quick-start) —— 端到端首次配置流程。
+- [开发板](./tboard-r5a) —— 板卡连接器与引脚定义。
+- [资料下载](./downloads) —— 设计文件、镜像与工具。
+- [通用](./common) —— 文档约定与共用资料。
 - [论坛](https://forum.tboard.org)

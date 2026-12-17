@@ -17,9 +17,9 @@ hardware design files — is published in the following places:
 
 | Location | Contents |
 |---|---|
-| [Baidu Netdisk (百度网盘)](https://pan.baidu.com/s/1tFGvDcyhq7s8G1umw80iNw?pwd=qf5j) (share code `qf5j`) | Images, tools, hardware design files, chip datasheets, QC reports |
+| [Baidu Netdisk (百度网盘)](https://pan.baidu.com/s/1tFGvDcyhq7s8G1umw80iNw?pwd=qf5j) (share code `qf5j`) | Flashing images, tools, chip datasheets |
 | [TBoardDex on GitHub](https://github.com/TBoardDex) | SDK manifest, kernel and U-Boot sources |
-| [Forum](https://forum.tboard.org) | Release announcements and verified checksums |
+| [Forum](https://forum.tboard.org) | Release announcements, verified checksums, hardware design files and QC reports — see [Hardware Files](/hardware-files) |
 
 ## Where to start
 
@@ -45,12 +45,14 @@ TBoard-owned storage and point release notes at the forum.
 |---|---|
 | Read before use | Known issues, precautions and image-specific notes |
 | Development tools | USB drivers, flashing tools, SD-card tools, serial terminals |
-| Hardware information | Schematic, PCB layout, 2D/3D drawings, BOM, connector datasheets |
 | Linux image | Debian and Ubuntu images per board and board revision |
 | Android image | Android images where a board supports them |
 | Rockchip official documentation | SoC peripheral manuals referenced by these pages |
 | SDK source code | SDK source packages, matching the GitHub trees |
-| Quality inspection reports | Factory test reports per production batch |
+
+Hardware design files (schematic, PCB layout, 2D/3D drawings, BOM) and the quality
+inspection reports are no longer on the drive — they are published on the
+[forum](https://forum.tboard.org/c/rk3588s/16), see [Hardware Files](/hardware-files).
 
 Folder names and contents are updated in place — always take the newest file
 from the folder instead of a copy passed around by e-mail.
@@ -62,8 +64,8 @@ from the folder instead of a copy passed around by e-mail.
   the release note before replacing a working image.
 - `update.img` is the **eMMC/factory** image (whole-disk, flashed with RKDevTool
   or `upgrade_tool`). A plain `.img` / `.img.xz` is the **microSD** image.
-- Match the **board revision** (V1.0, V1.1 …) printed on the silkscreen. The
-  V1.1 changes are listed on [Hardware Files](/hardware-files).
+- Match the **board revision** printed on the silkscreen; the current
+  production revision is V10. Design documents are on [Hardware Files](/hardware-files).
 - The default login of every official image is `tboard` / `tboard`
   (`root` / `root` for the administrator account) — change it after the first
   boot, see [First Boot](/first-boot).

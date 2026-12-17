@@ -7,14 +7,14 @@ slug: "/tboard-r5a"
 
 # TBoard R5A
 
-<img src="/img/r5a-hero.png" alt="TBoard R5A 主图：Rockchip RK3588S 单板计算机"/>
+<img src="/img/r5a-hero.png" alt="TBoard R5A 主图：Rockchip RK3588S 通用开发板"/>
 
 ## 产品概述
 
-TBoard R5A 是基于 **Rockchip RK3588S**（8 nm 工艺）的单板计算机：8 核 CPU
-（4× Cortex-A76 @ 2.4 GHz + 4× Cortex-A55 @ 1.8 GHz）、Mali-G610 MP4 GPU、
-6 TOPS NPU，支持 8K 视频编解码，并在 **92 × 62 × 14.6 mm** 的紧凑板卡上提供
-HDMI、DP、USB 3.0、MIPI CSI/DSI、40-pin 排针等完整接口。
+TBoard R5A 是基于 **Rockchip RK3588S**（8 nm 工艺）的通用开发板：8 核 CPU
+（4× Cortex-A76 @ 2.4 GHz + 4× Cortex-A55 @ 1.8 GHz，3 MB 共享 L3）、Mali-G610 MP4 GPU、
+6 TOPS NPU，支持 8K 视频编解码，并在 **85 mm × 56 mm** 的紧凑板卡上提供
+HDMI、DP、USB 3.0、MIPI CSI/DSI、40-pin 排针等完整接口，四角带圆形固定孔。
 
 典型应用场景：边缘 AI 与视觉、多媒体播放与数字标牌、工业网关、机器人主控，
 以及通用 Linux 开发。
@@ -24,24 +24,24 @@ HDMI、DP、USB 3.0、MIPI CSI/DSI、40-pin 排针等完整接口。
 | 项目 | 规格 |
 |---|---|
 | SoC | Rockchip RK3588S，8 nm |
-| CPU | 4× Cortex-A76 @ 2.4 GHz + 4× Cortex-A55 @ 1.8 GHz（8 核 64 位） |
+| CPU | 4× Cortex-A76 @ 2.4 GHz + 4× Cortex-A55 @ 1.8 GHz（8 核 64 位），3 MB 共享 L3 |
 | GPU | ARM Mali-G610 MP4 |
 | NPU | 6 TOPS（INT8），支持 INT4/INT8/INT16 混合运算，3 核 |
-| 视频解码 | 8K@60 H.265/VP9/AVS2，8K@30 H.264，4K@60 AV1，1080P@60 MPEG-2/VC-1/VP8 |
-| 视频编码 | 8K@30 H.265 / H.264 |
-| 内存 | 2 / 4 / 8 / 16 / 32 GB，64 位 LPDDR4 / LPDDR4x |
-| 存储 | 16 / 32 / 64 / 128 GB eMMC 模块 |
-| 无线 | Wi-Fi 6（802.11a/b/g/n/ac/ax），板载天线；蓝牙 5.2 |
+| 视频解码 | H.265 / VP9 8K@60 fps，H.264 8K@30 fps，AV1 4K@60 fps |
+| 视频编码 | H.264 / H.265 8K@30 fps |
+| 内存 | 4 / 8 / 16 GB，板载 64 位 LPDDR4 / LPDDR4x |
+| 存储 | 32 / 64 / 128 GB eMMC 模块；microSD 卡槽（SDR104） |
+| 无线 | 板载 AIC8800 —— Wi-Fi 6（802.11a/b/g/n/ac/ax），4-bit SDIO @ 50 MHz，板载天线；蓝牙 5.2 走 `uart9m2` |
 | 以太网 | 1× RJ45 网口 —— Realtek RTL8111/8168（PCIe），系统内接口名为 `enP4p65s0` |
 | 视频输出 | 1× Micro HDMI（8Kp60），1× Mini DP（4Kp60） |
-| 摄像头 | 1× MIPI CSI（兼容 IMX219 模组）；默认设备树未启用任何摄像头 sensor |
+| 摄像头 | 1× MIPI CSI（兼容 IMX219 模组），ISP 最高 4800 万像素；默认设备树未启用任何摄像头 sensor |
 | 显示 | 1× MIPI DSI（15-pin FFC）；默认设备树无 panel 节点且背光已禁用 |
 | USB | 2× USB 3.0，2× USB 2.0，1× USB Type-C（仅供电） |
 | 音频 | ES8316 编解码器，3.5 mm 耳机接口（带麦克风） |
-| 40-pin 排针 | GPIO / UART / I2C / SPI / PWM / CAN（见 [40-PIN Pinout](/r5a-pinout)） |
+| 40-pin 排针 | GPIO / UART / I2C / SPI / PWM / CAN，3.3 V 逻辑（见 [40-PIN Pinout](/r5a-pinout)） |
 | RTC | 板载 HYM8563 实时时钟（`rtc0`） |
 | 供电 | USB Type-C，推荐 5 V / 3 A，宽输入 5–23 V（±5 %） |
-| 尺寸 | 92 × 62 × 14.6 mm，46.6 g，12 层 PCB |
+| 尺寸 | 85 mm × 56 mm，46.6 g，四角圆形固定孔 |
 | 温度 | 工作温度 0 °C ~ 80 °C |
 | 系统镜像 | TBoard Debian / Ubuntu 镜像，见 [资料下载](/downloads) |
 
@@ -66,16 +66,16 @@ HDMI、DP、USB 3.0、MIPI CSI/DSI、40-pin 排针等完整接口。
 | RJ45 | 1 | 以太网，默认 DHCP 自动获取 IP。 |
 | 3.5 mm 耳机口 | 1 | 经 ES8316 输出耳机音频并输入麦克风。 |
 | microSD 卡槽 | 1 | 启动盘或扩展存储（支持 SDR104）。 |
-| eMMC 模块槽 | 1 | 16–128 GB 模块。 |
+| eMMC 模块槽 | 1 | 32–128 GB 模块。 |
 
 ## 内存与存储选配
 
-| 内存（LPDDR4/4x） | eMMC 可选容量 |
+| 项目 | 可选规格 |
 |---|---|
-| 2 GB | 16 GB / 32 GB |
-| 4 GB | 16 GB / 32 GB / 64 GB |
-| 8 GB | 32 GB / 64 GB / 128 GB |
-| 16 GB / 32 GB | 64 GB / 128 GB |
+| 内存（板载 64 位 LPDDR4/4x） | 4 GB / 8 GB / 16 GB |
+| eMMC 模块 | 32 GB / 64 GB / 128 GB |
+
+规格书给出三档内存与三档 eMMC 容量。
 
 ## 供电
 
@@ -111,10 +111,9 @@ echo heartbeat | sudo tee /sys/class/leds/led2-g/trigger     # 心跳闪烁
 
 | 版本 | 改动 |
 |---|---|
-| V1.0 | 首个量产版本 |
-| V1.1 | U27 / U7 / U6301 电源引脚调整；USB 走线调整（U15 改到 TypeC0，CN31 改为 USB 2.0）；40-pin 增加 UART 保护并改用 0.8 mm 连接器；CSI1 改到 I2C4 并去掉 R6352；Wi-Fi 模组更换为 AIC8800（SDIO 4-bit） |
+| V10 | 首个量产版本 |
 
-对照原理图测量前，先确认丝印上的版本号。完整改动列表见[硬件资料](/hardware-files)。
+对照原理图测量前，先确认丝印上的版本号。设计资料见[硬件资料](/hardware-files)。
 
 ## 启动顺序
 

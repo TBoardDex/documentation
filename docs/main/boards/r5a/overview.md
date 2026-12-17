@@ -7,15 +7,15 @@ slug: "/tboard-r5a"
 
 # TBoard R5A
 
-<img src="/img/r5a-hero.png" alt="TBoard R5A hero image: Rockchip RK3588S single-board computer" />
+<img src="/img/r5a-hero.png" alt="TBoard R5A hero image: Rockchip RK3588S general-purpose development board" />
 
 ## Overview
 
-TBoard R5A is a single-board computer built on the **Rockchip RK3588S** (8 nm).
-It pairs an octa-core CPU (4× Cortex-A76 @ 2.4 GHz + 4× Cortex-A55 @ 1.8 GHz)
+TBoard R5A is a general-purpose development board built on the **Rockchip RK3588S** (8 nm).
+It pairs an octa-core CPU (4× Cortex-A76 @ 2.4 GHz + 4× Cortex-A55 @ 1.8 GHz, 3 MB shared L3)
 with a Mali-G610 MP4 GPU and a 6 TOPS NPU, supports 8K video decode/encode, and
 exposes a full set of maker-friendly interfaces (HDMI, DP, USB 3.0, MIPI CSI/DSI,
-40-pin header) on a compact **92 × 62 × 14.6 mm** board.
+40-pin header) on a compact **85 mm × 56 mm** board with four round mounting holes at the corners.
 
 Typical use cases: edge AI and vision, multimedia players and signage, industrial
 gateways, robotics controllers, and general Linux development.
@@ -25,24 +25,24 @@ gateways, robotics controllers, and general Linux development.
 | Item | Specification |
 |---|---|
 | SoC | Rockchip RK3588S, 8 nm |
-| CPU | 4× Cortex-A76 @ 2.4 GHz + 4× Cortex-A55 @ 1.8 GHz (8-core 64-bit) |
+| CPU | 4× Cortex-A76 @ 2.4 GHz + 4× Cortex-A55 @ 1.8 GHz (8-core 64-bit), 3 MB shared L3 |
 | GPU | ARM Mali-G610 MP4 |
 | NPU | 6 TOPS (INT8), supports INT4/INT8/INT16 mixed operation, 3 cores |
-| Video decode | 8K@60 H.265/VP9/AVS2, 8K@30 H.264, 4K@60 AV1, 1080P@60 MPEG-2/VC-1/VP8 |
-| Video encode | 8K@30 H.265 / H.264 |
-| RAM | 2 / 4 / 8 / 16 / 32 GB, 64-bit LPDDR4 / LPDDR4x |
-| Storage | 16 / 32 / 64 / 128 GB eMMC module |
-| Wireless | Wi-Fi 6 (802.11a/b/g/n/ac/ax) with onboard antenna; Bluetooth 5.2 |
+| Video decode | H.265 / VP9 8K@60 fps, H.264 8K@30 fps, AV1 4K@60 fps |
+| Video encode | H.264 / H.265 8K@30 fps |
+| RAM | 4 / 8 / 16 GB, onboard 64-bit LPDDR4 / LPDDR4x |
+| Storage | 32 / 64 / 128 GB eMMC module; microSD slot (SDR104) |
+| Wireless | Onboard AIC8800 — Wi-Fi 6 (802.11a/b/g/n/ac/ax) over 4-bit SDIO @ 50 MHz, onboard antenna; Bluetooth 5.2 over `uart9m2` |
 | Ethernet | 1× RJ45 — Realtek RTL8111/8168 on PCIe; the interface is `enP4p65s0` |
 | Video out | 1× Micro HDMI (8Kp60), 1× Mini DP (4Kp60) |
-| Camera | 1× MIPI CSI connector (IMX219-class modules); the stock device tree enables no sensor |
+| Camera | 1× MIPI CSI connector (IMX219-compatible modules), ISP up to 48 MP; the stock device tree enables no sensor |
 | Display | 1× MIPI DSI connector (15-pin FFC); the stock device tree has no panel node and the backlight is disabled |
 | USB | 2× USB 3.0, 2× USB 2.0, 1× USB Type-C (power only) |
 | Audio | ES8316 codec, 3.5 mm headset jack (with mic) |
-| 40-pin header | GPIO / UART / I2C / SPI / PWM / CAN (see [40-PIN Pinout](/r5a-pinout)) |
+| 40-pin header | GPIO / UART / I2C / SPI / PWM / CAN, 3.3 V logic (see [40-PIN Pinout](/r5a-pinout)) |
 | RTC | Onboard HYM8563 RTC (`rtc0`) |
 | Power | USB Type-C, 5 V / 3 A recommended, wide input 5–23 V (±5 %) |
-| Dimensions | 92 × 62 × 14.6 mm, 46.6 g, 12-layer PCB |
+| Dimensions | 85 mm × 56 mm, 46.6 g, four round mounting holes at the corners |
 | Temperature | 0 °C ~ 80 °C operating |
 | OS images | TBoard Debian / Ubuntu images, see [Downloads](/downloads) |
 
@@ -67,16 +67,16 @@ gateways, robotics controllers, and general Linux development.
 | RJ45 | 1 | Ethernet, DHCP by default. |
 | 3.5 mm jack | 1 | Headphone out + microphone in via ES8316. |
 | microSD slot | 1 | Boot device or extra storage (SDR104 capable). |
-| eMMC module slot | 1 | 16–128 GB modules. |
+| eMMC module slot | 1 | 32–128 GB modules. |
 
 ## Memory and storage options
 
-| RAM (LPDDR4/4x) | eMMC options |
+| Item | Options |
 |---|---|
-| 2 GB | 16 GB / 32 GB |
-| 4 GB | 16 GB / 32 GB / 64 GB |
-| 8 GB | 32 GB / 64 GB / 128 GB |
-| 16 GB / 32 GB | 64 GB / 128 GB |
+| RAM (onboard 64-bit LPDDR4/4x) | 4 GB / 8 GB / 16 GB |
+| eMMC module | 32 GB / 64 GB / 128 GB |
+
+The datasheet lists three RAM tiers and three eMMC tiers.
 
 ## Power supply
 
@@ -114,11 +114,10 @@ but the LED trigger is set to `none` — it is not a hardware fault.
 
 | Revision | Changes |
 |---|---|
-| V1.0 | Initial release |
-| V1.1 | Power-rail pin changes on U27 / U7 / U6301; USB re-routing (U15 to TypeC0, CN31 to USB 2.0); 40-pin header gained UART protection and 0.8 mm connectors; CSI1 moved to I2C4, R6352 removed; Wi-Fi module changed to AIC8800 (SDIO, 4-bit) |
+| V10 | Initial release |
 
 Check the silkscreen marking before comparing a measurement with the schematic.
-The full change list is in [Hardware Files](/hardware-files).
+The design documents are in [Hardware Files](/hardware-files).
 
 ## Boot order
 

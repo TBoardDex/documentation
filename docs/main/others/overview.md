@@ -26,9 +26,9 @@ cat /etc/os-release              # distribution
 neofetch                         # one-screen summary (not preinstalled: sudo apt install neofetch)
 ```
 
-Hardware revision and serial number are printed on the silkscreen. The
-revision matters: V1.1 moved CSI1 from I2C3 to I2C4 and changed the Wi-Fi module,
-see [Hardware Files](/hardware-files).
+Hardware revision and serial number are printed on the silkscreen; the current
+production revision is V10. On that revision CSI1 sits on I2C4 and the Wi-Fi
+module is the AIC8800 (4-bit SDIO), see [Hardware Files](/hardware-files).
 
 ## Remote access
 

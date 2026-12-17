@@ -12,23 +12,36 @@ slug: "/hardware-files"
 > Image placeholder: **960 × 540 px** (suggested use: document / drawing package overview). Replace it later
 > with a verified image of the same dimensions.
 
-The R5A design package is published on
-[Baidu Netdisk (百度网盘)](https://pan.baidu.com/s/1w4sRX5PMosKq4ssfkNhgXQ?pwd=ym3i)
-(share code `ym3i`), in the **Hardware information** section under the R5A
-product folder. It is the reference for carrier boards, enclosures and repair
-work.
+The R5A design package is published on the
+[TBoard forum](https://forum.tboard.org/c/rk3588s/16) — see the
+[R5A product topic](https://forum.tboard.org/t/45) (the R5B core board has
+[its own topic](https://forum.tboard.org/t/46)). It is the reference for carrier
+boards, enclosures and repair work.
+
+Access is split into two tiers:
+
+- **No registration needed**: the PDF documents — datasheet, schematic PDF and
+  assembly drawing PDF — download directly from the public topic.
+- **Forum account required**: the source and production files — Cadence `.DSN`,
+  PADS `.pcb`, Gerber, pick-and-place coordinates, BOM, DXF / STEP and the
+  quality inspection report. Their file names are listed in the public topic;
+  downloading them requires signing in.
 
 ## What the package contains
 
-| File | Format | Use |
-|---|---|---|
-| Schematic | PDF | Net-level reference for every connector and rail |
-| PCB layout | PDF / source | Layer stack-up, impedance, keep-out zones |
-| 2D drawing | DXF | Enclosure cut-outs and mounting holes |
-| 3D model | STEP | Mechanical integration |
-| BOM | XLSX / PDF | Component list, alternates per revision |
-| Connector datasheets | PDF | Mating part numbers for FPC, fan, RTC and 40-pin headers |
-| Quality inspection report | PDF | Factory test results for the production batch |
+| File | Format | Access | Use |
+|---|---|---|---|
+| Datasheet | PDF | Public download | Board specifications, interfaces, electrical and thermal limits |
+| Schematic | PDF | Public download | Net-level reference for every connector and rail |
+| Assembly drawing | PDF | Public download | Reference designators and component placement |
+| Schematic source | Cadence `.DSN` | Forum account | Editable schematic for design reuse |
+| PCB layout | PADS `.pcb`, Gerber | Forum account | Layer stack-up, impedance, keep-out zones |
+| Pick-and-place coordinates | — | Forum account | Production placement data |
+| 2D drawing | DXF | Forum account | Enclosure cut-outs and mounting holes |
+| 3D model | STEP | Forum account | Mechanical integration |
+| BOM | XLSX / PDF | Forum account | Component list, alternates per revision |
+| Connector datasheets | PDF | See the forum topic | Mating part numbers for FPC, fan, RTC and 40-pin headers |
+| Quality inspection report | PDF | Forum account | Factory test results for the production batch |
 
 Pin-level information is on the [R5A 40-PIN Pinout](/r5a-pinout) page; this page
 only covers the downloadable documents.
@@ -37,12 +50,11 @@ only covers the downloadable documents.
 
 | Revision | Changes |
 |---|---|
-| V1.0 | Initial release |
-| V1.1 | Voltage-regulator pins of U27 / U7 / U6301 changed; USB U15 moved from TypeC1 to TypeC0 and CN31 changed from USB 3.0 to USB 2.0; 40-pin header gained UART protection and J2 / CN2 / CN32 moved to a 0.8 mm pitch connector; CSI1 moved from I2C3 to I2C4 and R6352 was removed; Wi-Fi module changed to AIC8800 (SDIO, 4-bit) |
+| V10 | Initial release |
 
 Check the revision printed on the silkscreen (and the Wi-Fi module marking)
-before comparing a measurement with a schematic. Documents for an older
-revision stay in the same folder with the revision in the file name.
+before comparing a measurement with a schematic; the current production
+revision is V10.
 
 ## Using the files
 

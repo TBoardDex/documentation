@@ -25,8 +25,8 @@ cat /etc/os-release              # 发行版
 neofetch                         # 一屏概览（未预装：sudo apt install neofetch）
 ```
 
-硬件版本与序列号印在丝印上，版本号很关键：V1.1 把 CSI1 的 I2C 从 I2C3 改到了
-I2C4，并更换了 Wi-Fi 模组，见[硬件资料](/hardware-files)。
+硬件版本与序列号印在丝印上，现行量产版本为 V10。该版本上 CSI1 挂在 I2C4，
+Wi-Fi 模组为 AIC8800（4-bit SDIO），见[硬件资料](/hardware-files)。
 
 ## 远程访问
 

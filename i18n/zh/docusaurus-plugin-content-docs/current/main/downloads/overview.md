@@ -16,9 +16,9 @@ TBoard 的系统镜像、SDK 源码、烧录工具和硬件设计资料统一发
 
 | 位置 | 内容 |
 |---|---|
-| [百度网盘](https://pan.baidu.com/s/1tFGvDcyhq7s8G1umw80iNw?pwd=qf5j)（提取码 `qf5j`） | 系统镜像、工具、硬件设计文件、芯片手册、质检报告 |
+| [百度网盘](https://pan.baidu.com/s/1tFGvDcyhq7s8G1umw80iNw?pwd=qf5j)（提取码 `qf5j`） | 烧录镜像、工具、芯片手册 |
 | [GitHub 上的 TBoardDex](https://github.com/TBoardDex) | SDK manifest、内核与 U-Boot 源码 |
-| [论坛](https://forum.tboard.org) | 版本发布公告与校验值 |
+| [论坛](https://forum.tboard.org) | 版本发布公告、校验值、硬件设计文件与质检报告 —— 见[硬件资料](/hardware-files) |
 
 ## 从哪里开始
 
@@ -42,12 +42,13 @@ TBoard 的系统镜像、SDK 源码、烧录工具和硬件设计资料统一发
 |---|---|
 | 使用前必读 | 已知问题、注意事项、镜像专属说明 |
 | 开发工具 | USB 驱动、烧录工具、SD 卡工具、串口终端 |
-| 硬件资料 | 原理图、PCB、2D/3D 图纸、BOM、连接器手册 |
 | Linux 镜像 | 各板卡、各硬件版本的 Debian / Ubuntu 镜像 |
 | Android 镜像 | 支持 Android 的板卡对应的镜像 |
 | 瑞芯微官方文档 | 文档中引用的 SoC 外设手册 |
 | SDK 源码 | 与 GitHub 仓库对应的源码包 |
-| 质检报告 | 各生产批次的出厂测试报告 |
+
+硬件设计文件（原理图、PCB、2D/3D 图纸、BOM）与质检报告已不再放在网盘，改在
+[论坛](https://forum.tboard.org/c/rk3588s/16)发布，见[硬件资料](/hardware-files)。
 
 目录名称与内容会原地更新——请始终取目录中的最新文件，不要使用邮件转发的
 旧副本。
@@ -58,7 +59,7 @@ TBoard 的系统镜像、SDK 源码、烧录工具和硬件设计资料统一发
   的两个文件也是两次不同的构建，替换可用镜像前先看版本说明。
 - `update.img` 是 **eMMC / 量产**镜像（整盘，用 RKDevTool 或 `upgrade_tool`
   烧录）；`.img` / `.img.xz` 是 **microSD** 镜像。
-- 请对照丝印上的**硬件版本**（V1.0、V1.1 …）选择镜像，V1.1 的改动列在
+- 请对照丝印上的**硬件版本**选择镜像；现行量产版本为 V10，设计资料见
   [硬件资料](/hardware-files)页。
 - 所有官方镜像的默认账号为 `tboard` / `tboard`（管理员 `root` / `root`），
   首次启动后请立即修改，见[首次启动](/first-boot)。

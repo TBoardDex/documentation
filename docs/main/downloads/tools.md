@@ -12,19 +12,19 @@ slug: "/tools"
 > Image placeholder: **960 × 540 px** (suggested use: build or download flow diagram). Replace it later
 > with a verified image of the same dimensions.
 
-Every tool below is published in the **Development tools** section of the
-[TBoard Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56).
-Most are portable archives — unzip and run, no installer.
+Every tool below is published in the `/TBoard/开发工具/windows` folder of the
+[Baidu Netdisk (百度网盘)](https://pan.baidu.com/s/1tFGvDcyhq7s8G1umw80iNw?pwd=qf5j)
+(share code `qf5j`). Most are portable archives — unzip and run, no installer.
 
 ## Windows
 
-| Tool | Executable | Purpose |
-|---|---|---|
-| RK Driver Assistant | `DriverInstall.exe` | USB driver for Maskrom / Loader mode. Uninstall the old driver first |
-| RKDevTool | `RKDevTool.exe` | Flash `update.img` to eMMC, flash single partitions |
-| FactoryTool | `FactoryTool.exe` | Batch flashing for production |
-| CH340 driver | `CH341SER.EXE` | USB-to-serial adapter used for the debug console |
-| MobaXterm | portable | Serial console and SSH client in one window |
+| Tool | File on the netdisk | Executable | Purpose |
+|---|---|---|---|
+| RK Driver Assistant | `DriverAssitant_v5.14.zip` | `DriverInstall.exe` | USB driver for Maskrom / Loader mode. Uninstall the old driver first |
+| RKDevTool | `RKDevTool_Release_v3.37.zip` | `RKDevTool.exe` | Flash `update.img` to eMMC, flash single partitions |
+| FactoryTool | `FactoryTool_v1.91.zip` | `FactoryTool.exe` | Batch flashing for production |
+| CH340 driver | `CH341SER.EXE` | `CH341SER.EXE` | USB-to-serial adapter used for the debug console |
+| MobaXterm | `MobaXterm_Portable_v26.6.zip` | portable | Serial console and SSH client in one window |
 
 Run every flashing tool **as administrator**. If RKDevTool reports
 `Download Boot Fail`, the cause is almost always the cable, a USB hub, or a

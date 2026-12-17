@@ -12,18 +12,18 @@ slug: "/tools"
 > 图片占位：**960 × 540 px**（建议用途：构建 / 下载流程图）。后期请替换为
 > 相同尺寸的真实图片。
 
-下面这些工具都放在 [TBoard Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)
-的 **开发工具** 目录中，多为免安装压缩包，解压即用。
+下面这些工具都放在[百度网盘](https://pan.baidu.com/s/1tFGvDcyhq7s8G1umw80iNw?pwd=qf5j)（提取码 `qf5j`）
+的 `/TBoard/开发工具/windows` 目录中，多为免安装压缩包，解压即用。
 
 ## Windows 工具
 
-| 工具 | 可执行文件 | 用途 |
-|---|---|---|
-| RK Driver Assistant | `DriverInstall.exe` | Maskrom / Loader 模式的 USB 驱动，重装前先卸载旧驱动 |
-| RKDevTool | `RKDevTool.exe` | 烧录 `update.img` 到 eMMC、烧录单分区 |
-| FactoryTool | `FactoryTool.exe` | 量产批量烧录 |
-| CH340 驱动 | `CH341SER.EXE` | 调试串口常用的 USB 转串口芯片 |
-| MobaXterm | 免安装 | 串口终端与 SSH 客户端二合一 |
+| 工具 | 网盘文件 | 可执行文件 | 用途 |
+|---|---|---|---|
+| RK Driver Assistant | `DriverAssitant_v5.14.zip` | `DriverInstall.exe` | Maskrom / Loader 模式的 USB 驱动，重装前先卸载旧驱动 |
+| RKDevTool | `RKDevTool_Release_v3.37.zip` | `RKDevTool.exe` | 烧录 `update.img` 到 eMMC、烧录单分区 |
+| FactoryTool | `FactoryTool_v1.91.zip` | `FactoryTool.exe` | 量产批量烧录 |
+| CH340 驱动 | `CH341SER.EXE` | `CH341SER.EXE` | 调试串口常用的 USB 转串口芯片 |
+| MobaXterm | `MobaXterm_Portable_v26.6.zip` | 免安装 | 串口终端与 SSH 客户端二合一 |
 
 烧录工具一律**以管理员身份运行**。如果 RKDevTool 报 `Download Boot Fail`，
 原因基本是线材、USB HUB 或机箱前置口——换后置口和最短的线再试。

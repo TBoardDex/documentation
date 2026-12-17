@@ -12,22 +12,23 @@ slug: "/firmware-images"
 > Image placeholder: **960 × 540 px** (suggested use: build or download flow diagram). Replace it later
 > with a verified image of the same dimensions.
 
-All images for the R5A are published in the **Linux image** section of the
-[TBoard Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56).
-Pick the folder for your board, then the file that matches your board revision.
+All R5A images are published in two places: the `/TBoard/Linux 镜像/TBoard-R5A`
+folder of the [Baidu Netdisk (百度网盘)](https://pan.baidu.com/s/1tFGvDcyhq7s8G1umw80iNw?pwd=qf5j)
+(share code `qf5j`), and [GitHub Releases](https://github.com/TBoardDex/tboard-manifest/releases).
+Pick the file that matches your board revision.
 
 ## Available images
 
 | System | Variants | Kernel | Notes |
 |---|---|---|---|
 | Debian 11 | Xfce desktop | 6.1.x (Rockchip BSP) | The SDK produces `debian11-Xfce-<date>`; good for headless servers and gateways |
+| Debian 13 | GNOME desktop | Listed in the `*.txt` note | Published on the Baidu Netdisk as `TBoard-R5A-debian13-GNOME.zip` (2026-12-14); not part of the GitHub release |
 | Ubuntu 22.04 LTS | GNOME desktop, server | 6.1.x (Rockchip BSP) | The SDK produces `ubuntu22.04-GNOME-<date>` and `ubuntu22.04-Server-<date>` |
 | TBoard SDK build | Any desktop / server the SDK supports | Selected by the defconfig | Build it yourself, see [SDK & Sources](/sdk-sources) |
 
-Only these three rootfs flavours are produced by the TBoard SDK — there is no
-Armbian variant in the release set. Each folder lists the kernel version,
-desktop environment and build date in the
-file name or the accompanying `*.txt` note. Read it before downloading: a
+These are the rootfs flavours in the release set — there is no Armbian variant.
+Each download lists the kernel version, desktop environment and build date in
+the file name or the accompanying `*.txt` note. Read it before downloading: a
 desktop image on a 2 GB board is possible but slow.
 
 ## Default accounts

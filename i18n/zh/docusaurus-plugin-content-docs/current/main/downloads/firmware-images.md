@@ -12,18 +12,20 @@ slug: "/firmware-images"
 > 图片占位：**960 × 540 px**（建议用途：构建 / 下载流程图）。后期请替换为
 > 相同尺寸的真实图片。
 
-R5A 的所有镜像都发布在 [TBoard Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)
-的 **Linux 镜像** 目录中。先进入对应板卡的目录，再按硬件版本选择文件。
+R5A 的所有镜像发布在两处：[百度网盘](https://pan.baidu.com/s/1tFGvDcyhq7s8G1umw80iNw?pwd=qf5j)（提取码 `qf5j`）
+的 `/TBoard/Linux 镜像/TBoard-R5A` 目录，以及
+[GitHub Releases](https://github.com/TBoardDex/tboard-manifest/releases)。按硬件版本选择对应文件。
 
 ## 可用镜像
 
 | 系统 | 版本 | 内核 | 说明 |
 |---|---|---|---|
 | Debian 11 | Xfce 桌面版 | 6.1.x（瑞芯微 BSP） | SDK 产出 `debian11-Xfce-<日期>`；无显示器的服务器、网关场景推荐 |
+| Debian 13 | GNOME 桌面版 | 见随附的 `*.txt` 说明 | 仅在百度网盘发布，文件名 `TBoard-R5A-debian13-GNOME.zip`（2026-12-14），不在 GitHub Release 中 |
 | Ubuntu 22.04 LTS | GNOME 桌面版、服务器版 | 6.1.x（瑞芯微 BSP） | SDK 产出 `ubuntu22.04-GNOME-<日期>` 与 `ubuntu22.04-Server-<日期>` |
 | TBoard SDK 构建 | 视 SDK 支持的桌面 / 服务器配置 | 由 defconfig 决定 | 自行编译，见 [SDK 与源码](/sdk-sources) |
 
-TBoard SDK 只产出以上三种 rootfs——发布集中不含 Armbian 变体。每个目录的文件名
+以上是发布集中的全部 rootfs 变体——不含 Armbian 变体。每个下载的文件名
 或随附的 `*.txt` 说明中都会标注内核版本、桌面环境和构建日期，
 下载前先看清楚：2 GB 内存的板卡跑桌面版可以，但体验会明显偏慢。
 

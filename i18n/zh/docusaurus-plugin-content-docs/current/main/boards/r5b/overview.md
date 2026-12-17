@@ -27,11 +27,13 @@ TBoard R5B 是基于 **Rockchip RK3588S**（8 nm 工艺）的**核心板（SoM�
 | 项目 | 规格 |
 | --- | --- |
 | SoC | Rockchip RK3588S，8 nm |
-| CPU | 4× Cortex-A76 @ 2.4 GHz + 4× Cortex-A55 @ 1.8 GHz（8 核 64 位） |
-| GPU | ARM Mali-G610 MP4 |
+| CPU | 4× Cortex-A76 @ 2.4 GHz + 4× Cortex-A55 @ 1.8 GHz（8 核 64 位），3 MB 共享 L3 |
+| GPU | ARM Mali-G610 MP4（Valhall 架构），OpenGL ES 1.1 / 2.0 / 3.2，OpenCL 2.2，Vulkan 1.2，AFBC 1.3，集成 2D 硬件图形引擎 |
 | NPU | 6 TOPS（INT8），支持 INT4 / INT8 / INT16 / FP16 / BF16 / TF32 混合运算，3 核 |
 | 视频解码 | H.265 / VP9 8K@60，H.264 8K@30，AV1 4K@60，MPEG-2 / MPEG-1 / VC-1 / VP8 1080P@60 |
 | 视频编码 | H.264 / H.265 8K@30 |
+| ISP | 新一代全硬件 ISP，最高 4800 万像素；支持 HDR、3A、LSC、3DNR、2DNR、锐化、去雾、鱼眼校正、Gamma 校正 |
+| 显示控制器 | 多显示引擎，最高 8K@60 输出，支持多屏异显；集成 eDP / DP / HDMI 2.1 / MIPI-DSI 显示接口 |
 | 内存 | 2 / 4 / 8 / 16 / 32 GB，64 位 LPDDR4 / LPDDR4x / LPDDR5（视选配） |
 | 存储 | 32 / 64 / 128 / 256 GB eMMC 模块 |
 | PMIC | Rockchip RK806-1，板载 |

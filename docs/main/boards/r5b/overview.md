@@ -30,11 +30,13 @@ robotics controllers, and general Linux development on a custom baseboard.
 | Item                  | Specification                                                                                              |
 | --------------------- | ---------------------------------------------------------------------------------------------------------- |
 | SoC                   | Rockchip RK3588S, 8 nm                                                                                     |
-| CPU                   | 4x Cortex-A76 @ 2.4 GHz + 4x Cortex-A55 @ 1.8 GHz (8-core 64-bit)                                          |
-| GPU                   | ARM Mali-G610 MP4                                                                                          |
+| CPU                   | 4x Cortex-A76 @ 2.4 GHz + 4x Cortex-A55 @ 1.8 GHz (8-core 64-bit), 3 MB shared L3                                          |
+| GPU                   | ARM Mali-G610 MP4 (Valhall), OpenGL ES 1.1 / 2.0 / 3.2, OpenCL 2.2, Vulkan 1.2, AFBC 1.3, integrated 2D engine                                                                                          |
 | NPU                   | 6 TOPS (INT8), supports INT4 / INT8 / INT16 / FP16 / BF16 / TF32 mixed operation, 3 cores                  |
 | Video decode          | H.265 / VP9 8K@60, H.264 8K@30, AV1 4K@60, MPEG-2 / MPEG-1 / VC-1 / VP8 1080P@60                           |
 | Video encode          | H.264 / H.265 8K@30                                                                                        |
+| ISP                   | Fully hardware ISP, up to 48 MP; HDR, 3A, LSC, 3DNR, 2DNR, sharpening, defog, fisheye and Gamma correction |
+| Display controller    | Multi-display engine, up to 8K@60 output, multi-screen independent display; integrated eDP / DP / HDMI 2.1 / MIPI-DSI |
 | RAM                   | 2 / 4 / 8 / 16 / 32 GB, 64-bit LPDDR4 / LPDDR4x / LPDDR5 (option dependent)                                |
 | Storage               | 32 / 64 / 128 / 256 GB eMMC module                                                                         |
 | PMIC                  | Rockchip RK806-1 on module                                                                                 |

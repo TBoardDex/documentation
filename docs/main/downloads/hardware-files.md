@@ -12,36 +12,34 @@ slug: "/hardware-files"
 > Image placeholder: **960 × 540 px** (suggested use: document / drawing package overview). Replace it later
 > with a verified image of the same dimensions.
 
-The R5A design package is published on the
+The design packages are published on the
 [TBoard forum](https://forum.tboard.org/c/rk3588s/16) — see the
-[R5A product topic](https://forum.tboard.org/t/45) (the R5B core board has
-[its own topic](https://forum.tboard.org/t/46)). It is the reference for carrier
-boards, enclosures and repair work.
+[R5A product topic](https://forum.tboard.org/t/45) and the
+[R5B product topic](https://forum.tboard.org/t/46). They are the reference for
+carrier boards, enclosures and repair work.
 
-Access is split into two tiers:
+## R5A files
 
-- **No registration needed**: the PDF documents — datasheet, schematic PDF and
-  assembly drawing PDF — download directly from the public topic.
-- **Forum account required**: the source and production files — Cadence `.DSN`,
-  PADS `.pcb`, Gerber, pick-and-place coordinates, BOM, DXF / STEP and the
-  quality inspection report. Their file names are listed in the public topic;
-  downloading them requires signing in.
+- [TBoard-R5A_Product_Specification_EN_V1.0.pdf](https://forum.tboard.org/uploads/short-url/jYMzD1U4md4PMMY80cIJoBVSGjD.pdf)
+- [TBoard-R5A_产品规格书_中文版_V1.0.pdf](https://forum.tboard.org/uploads/short-url/aqX5Bg3E4NA0vTQAJPRz7rKphx2.pdf)
+- [原理图TBoard_R5A_V10.pdf](https://forum.tboard.org/uploads/short-url/au3rQb8KHaiX7VmtcwgaLr8SXUW.pdf)
+- [位号图TBoard_R5A_V10.pdf](https://forum.tboard.org/uploads/short-url/c8Yavuftk8crWN1QNNsPKsl3MM5.pdf)
+- [TBoard_R5A_V10_源文件_Cadence.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
+- [TBoard_R5A_V10_源文件_PADS.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
+- [TBoard_R5A_V10_结构文件_DXF.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
+- [TBoard_R5A_V10_生产文件_Gerber.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
+- [TBoard_R5A_V10_生产文件_SMT.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
 
-## What the package contains
+## R5B files
 
-| File | Format | Access | Use |
-|---|---|---|---|
-| Datasheet | PDF | Public download | Board specifications, interfaces, electrical and thermal limits |
-| Schematic | PDF | Public download | Net-level reference for every connector and rail |
-| Assembly drawing | PDF | Public download | Reference designators and component placement |
-| Schematic source | Cadence `.DSN` | Forum account | Editable schematic for design reuse |
-| PCB layout | PADS `.pcb`, Gerber | Forum account | Layer stack-up, impedance, keep-out zones |
-| Pick-and-place coordinates | — | Forum account | Production placement data |
-| 2D drawing | DXF | Forum account | Enclosure cut-outs and mounting holes |
-| 3D model | STEP | Forum account | Mechanical integration |
-| BOM | XLSX / PDF | Forum account | Component list, alternates per revision |
-| Connector datasheets | PDF | See the forum topic | Mating part numbers for FPC, fan, RTC and 40-pin headers |
-| Quality inspection report | PDF | Forum account | Factory test results for the production batch |
+- [TBoard-R5B_产品规格书_中文版_V1.0.pdf](https://forum.tboard.org/uploads/short-url/1KTOUF1XQnmY4Rf6V2zIqS9jDZy.pdf)
+- [TBoard-R5B_Product_Specification_EN_V1.0.pdf](https://forum.tboard.org/uploads/short-url/hJGAIMUDNPnrJD2MAyevaSwu6jP.pdf)
+- [原理图TBoard_R5B-B_V10_261117.pdf](https://forum.tboard.org/uploads/short-url/kPzEYToN5XHDcKB9wTQ1TCAi4J8.pdf)
+- [位号图TBoard_R5B-B_V10_261117.pdf](https://forum.tboard.org/uploads/short-url/pkPfeDtMoi9WBwWCGhedpUprtrE.pdf)
+- [TBoard_R5B_V10_源文件_Cadence.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5b-v10%2F49)
+- [TBoard_R5B_V10_源文件_PADS.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5b-v10%2F49)
+- [TBoard_R5B_V10_生产文件_Gerber.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5b-v10%2F49)
+- [TBoard_R5B_V10_生产文件_SMT.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5b-v10%2F49)
 
 Pin-level information is on the [R5A 40-PIN Pinout](/r5a-pinout) page; this page
 only covers the downloadable documents.

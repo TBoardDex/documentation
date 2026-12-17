@@ -12,31 +12,32 @@ slug: "/hardware-files"
 > 图片占位：**960 × 540 px**（建议用途：文档 / 图纸包总览）。后期请替换为
 > 相同尺寸的真实图片。
 
-R5A 的设计资料发布在 [TBoard 论坛](https://forum.tboard.org/c/rk3588s/16)，见
-[R5A 产品帖](https://forum.tboard.org/t/45)（R5B 核心板见[对应帖子](https://forum.tboard.org/t/46)），
+设计资料发布在 [TBoard 论坛](https://forum.tboard.org/c/rk3588s/16)，见
+[R5A 产品帖](https://forum.tboard.org/t/45)与 [R5B 产品帖](https://forum.tboard.org/t/46)，
 是底板设计、外壳建模和维修的参考依据。
 
-下载分两层：
+## R5A 资料
 
-- **无需注册**：PDF 类资料——规格书、原理图 PDF、位号图 PDF——在公开帖中可直接下载。
-- **需注册登录论坛账号**：源文件与生产文件——Cadence `.DSN`、PADS `.pcb`、Gerber、
-  坐标、BOM、DXF / STEP 与质检报告。这些文件名在公开帖中可见，下载需要登录。
+- [TBoard-R5A_Product_Specification_EN_V1.0.pdf](https://forum.tboard.org/uploads/short-url/jYMzD1U4md4PMMY80cIJoBVSGjD.pdf)
+- [TBoard-R5A_产品规格书_中文版_V1.0.pdf](https://forum.tboard.org/uploads/short-url/aqX5Bg3E4NA0vTQAJPRz7rKphx2.pdf)
+- [原理图TBoard_R5A_V10.pdf](https://forum.tboard.org/uploads/short-url/au3rQb8KHaiX7VmtcwgaLr8SXUW.pdf)
+- [位号图TBoard_R5A_V10.pdf](https://forum.tboard.org/uploads/short-url/c8Yavuftk8crWN1QNNsPKsl3MM5.pdf)
+- [TBoard_R5A_V10_源文件_Cadence.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
+- [TBoard_R5A_V10_源文件_PADS.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
+- [TBoard_R5A_V10_结构文件_DXF.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
+- [TBoard_R5A_V10_生产文件_Gerber.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
+- [TBoard_R5A_V10_生产文件_SMT.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
 
-## 资料包内容
+## R5B 资料
 
-| 文件 | 格式 | 获取方式 | 用途 |
-|---|---|---|---|
-| 规格书 | PDF | 公开下载 | 板卡规格、接口、电气与热设计指标 |
-| 原理图 | PDF | 公开下载 | 每个连接器与电源轨的网络级参考 |
-| 位号图 | PDF | 公开下载 | 元件位号与贴装位置 |
-| 原理图源文件 | Cadence `.DSN` | 需论坛账号 | 可编辑原理图，便于设计复用 |
-| PCB 版图 | PADS `.pcb`、Gerber | 需论坛账号 | 层叠结构、阻抗、禁布区 |
-| 贴片坐标 | — | 需论坛账号 | 生产贴装数据 |
-| 2D 图纸 | DXF | 需论坛账号 | 外壳开孔与安装孔定位 |
-| 3D 模型 | STEP | 需论坛账号 | 结构集成 |
-| BOM | XLSX / PDF | 需论坛账号 | 物料清单与各版本替代料 |
-| 连接器手册 | PDF | 见论坛帖子 | FPC、风扇、RTC 与 40-pin 排针的对配件型号 |
-| 质检报告 | PDF | 需论坛账号 | 该生产批次的出厂测试结果 |
+- [TBoard-R5B_产品规格书_中文版_V1.0.pdf](https://forum.tboard.org/uploads/short-url/1KTOUF1XQnmY4Rf6V2zIqS9jDZy.pdf)
+- [TBoard-R5B_Product_Specification_EN_V1.0.pdf](https://forum.tboard.org/uploads/short-url/hJGAIMUDNPnrJD2MAyevaSwu6jP.pdf)
+- [原理图TBoard_R5B-B_V10_261117.pdf](https://forum.tboard.org/uploads/short-url/kPzEYToN5XHDcKB9wTQ1TCAi4J8.pdf)
+- [位号图TBoard_R5B-B_V10_261117.pdf](https://forum.tboard.org/uploads/short-url/pkPfeDtMoi9WBwWCGhedpUprtrE.pdf)
+- [TBoard_R5B_V10_源文件_Cadence.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5b-v10%2F49)
+- [TBoard_R5B_V10_源文件_PADS.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5b-v10%2F49)
+- [TBoard_R5B_V10_生产文件_Gerber.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5b-v10%2F49)
+- [TBoard_R5B_V10_生产文件_SMT.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5b-v10%2F49)
 
 引脚级信息见 [R5A 40-PIN 引脚定义](/r5a-pinout)，本页只介绍可下载的文档。
 

@@ -27,7 +27,7 @@ HDMI、DP、USB 3.0、MIPI CSI/DSI、40-pin 排针等完整接口，四角带圆
 | CPU | 4× Cortex-A76 @ 2.4 GHz + 4× Cortex-A55 @ 1.8 GHz（8 核 64 位），3 MB 共享 L3 |
 | GPU | ARM Mali-G610 MP4 |
 | NPU | 6 TOPS（INT8），支持 INT4/INT8/INT16 混合运算，3 核 |
-| 视频解码 | H.265 / VP9 8K@60 fps，H.264 8K@30 fps，AV1 4K@60 fps |
+| 视频解码 | H.265 / VP9 / AVS2 8K@60 fps，H.264 8K@30 fps，AV1 4K@60 fps，1080P@60 fps MPEG-2 / VC-1 / VP8 |
 | 视频编码 | H.264 / H.265 8K@30 fps |
 | 内存 | 4 / 8 / 16 GB，板载 64 位 LPDDR4 / LPDDR4x |
 | 存储 | 32 / 64 / 128 GB eMMC 模块；microSD 卡槽（SDR104） |
@@ -41,7 +41,7 @@ HDMI、DP、USB 3.0、MIPI CSI/DSI、40-pin 排针等完整接口，四角带圆
 | 40-pin 排针 | GPIO / UART / I2C / SPI / PWM / CAN，3.3 V 逻辑（见 [40-PIN Pinout](/r5a-pinout)） |
 | RTC | 板载 HYM8563 实时时钟（`rtc0`） |
 | 供电 | USB Type-C，推荐 5 V / 3 A，宽输入 5–23 V（±5 %） |
-| 尺寸 | 85 mm × 56 mm，46.6 g，四角圆形固定孔 |
+| 尺寸 | 85 mm × 56 mm，46.6 g，12 层 PCB，四角圆形固定孔 |
 | 温度 | 工作温度 0 °C ~ 80 °C |
 | 系统镜像 | TBoard Debian / Ubuntu 镜像，见 [资料下载](/downloads) |
 

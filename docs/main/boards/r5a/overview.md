@@ -28,7 +28,7 @@ gateways, robotics controllers, and general Linux development.
 | CPU | 4× Cortex-A76 @ 2.4 GHz + 4× Cortex-A55 @ 1.8 GHz (8-core 64-bit), 3 MB shared L3 |
 | GPU | ARM Mali-G610 MP4 |
 | NPU | 6 TOPS (INT8), supports INT4/INT8/INT16 mixed operation, 3 cores |
-| Video decode | H.265 / VP9 8K@60 fps, H.264 8K@30 fps, AV1 4K@60 fps |
+| Video decode | H.265 / VP9 / AVS2 8K@60 fps, H.264 8K@30 fps, AV1 4K@60 fps, 1080P@60 fps MPEG-2 / VC-1 / VP8 |
 | Video encode | H.264 / H.265 8K@30 fps |
 | RAM | 4 / 8 / 16 GB, onboard 64-bit LPDDR4 / LPDDR4x |
 | Storage | 32 / 64 / 128 GB eMMC module; microSD slot (SDR104) |
@@ -42,7 +42,7 @@ gateways, robotics controllers, and general Linux development.
 | 40-pin header | GPIO / UART / I2C / SPI / PWM / CAN, 3.3 V logic (see [40-PIN Pinout](/r5a-pinout)) |
 | RTC | Onboard HYM8563 RTC (`rtc0`) |
 | Power | USB Type-C, 5 V / 3 A recommended, wide input 5–23 V (±5 %) |
-| Dimensions | 85 mm × 56 mm, 46.6 g, four round mounting holes at the corners |
+| Dimensions | 85 mm × 56 mm, 46.6 g, 12-layer PCB, four round mounting holes at the corners |
 | Temperature | 0 °C ~ 80 °C operating |
 | OS images | TBoard Debian / Ubuntu images, see [Downloads](/downloads) |
 

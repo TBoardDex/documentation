@@ -12,7 +12,7 @@ slug: "/firmware-images"
 > 图片占位：**960 × 540 px**（建议用途：构建 / 下载流程图）。后期请替换为
 > 相同尺寸的真实图片。
 
-R5A 的所有镜像都发布在 [TBoard 网盘](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)
+R5A 的所有镜像都发布在 [TBoard Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)
 的 **Linux 镜像** 目录中。先进入对应板卡的目录，再按硬件版本选择文件。
 
 ## 可用镜像

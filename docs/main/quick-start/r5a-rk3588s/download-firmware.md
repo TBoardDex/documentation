@@ -22,13 +22,13 @@ All R5A images are available from either entry point below:
     </span>
     <span className="tb-dlcard__arrow">→</span>
   </a>
-  <a className="tb-dlcard" href="https://pan.baidu.com/s/1YI3ILl_OfBNq9dyvJ1gJTw?pwd=egjr" target="_blank" rel="noopener noreferrer">
+  <a className="tb-dlcard" href="https://pan.baidu.com/s/1tFGvDcyhq7s8G1umw80iNw?pwd=qf5j" target="_blank" rel="noopener noreferrer">
     <span className="tb-dlcard__icon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17a4 4 0 01-.6-7.96A6 6 0 0118 9.5a3.5 3.5 0 01.5 7H7z" /><path d="M12 12.5V19M9.5 16.5L12 19l2.5-2.5" /></svg>
     </span>
     <span className="tb-dlcard__body">
       <span className="tb-dlcard__title">Baidu Netdisk (百度网盘)</span>
-      <span className="tb-dlcard__desc">Fast downloads inside China, share code egjr</span>
+      <span className="tb-dlcard__desc">Fast downloads inside China, share code qf5j</span>
     </span>
     <span className="tb-dlcard__arrow">→</span>
   </a>

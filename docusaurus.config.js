@@ -119,7 +119,7 @@ const config = {
       image: 'img/og-cover.png',
       colorMode: { defaultMode: 'light', respectPrefersColorScheme: true },
       metadata: [
-        { name: 'keywords', content: 'TBoard, RK3588, RK3588S, Rockchip, SBC, open source hardware, SDK' },
+        { name: 'keywords', content: 'TBoard, RK3588, RK3588S, Rockchip, open source hardware, SDK' },
       ],
       navbar: {
         title: IS_ZH ? 'TBoard 文档' : 'TBoard Docs',

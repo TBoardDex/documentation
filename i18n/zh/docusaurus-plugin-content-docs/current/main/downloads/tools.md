@@ -12,7 +12,7 @@ slug: "/tools"
 > 图片占位：**960 × 540 px**（建议用途：构建 / 下载流程图）。后期请替换为
 > 相同尺寸的真实图片。
 
-下面这些工具都放在 [TBoard 网盘](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)
+下面这些工具都放在 [TBoard Drive](https://drive.google.com/drive/folders/1x2KOX1F4-DVyyV_9qfdH28PWIORcWH56)
 的 **开发工具** 目录中，多为免安装压缩包，解压即用。
 
 ## Windows 工具

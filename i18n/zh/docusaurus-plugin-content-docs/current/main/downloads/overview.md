@@ -18,14 +18,14 @@ TBoard 的系统镜像、SDK 源码、烧录工具和硬件设计资料统一发
 |---|---|
 | [百度网盘](https://pan.baidu.com/s/1tFGvDcyhq7s8G1umw80iNw?pwd=qf5j)（提取码 `qf5j`） | 烧录镜像、工具、芯片手册 |
 | [GitHub 上的 TBoardDex](https://github.com/TBoardDex) | SDK manifest、内核与 U-Boot 源码 |
-| [论坛](https://forum.tboard.org) | 版本发布公告、校验值、硬件设计文件与质检报告 —— 见[硬件资料](/hardware-files) |
+| [论坛](https://forum.tboard.org) | 版本发布公告、校验值与硬件设计文件 —— 见[硬件资料](/hardware-files) |
 
 ## 从哪里开始
 
 1. **只想让板子跑起来**：从[固件与镜像](/firmware-images)下载 Debian 或 Ubuntu
    镜像，用[工具与驱动](/tools)中的工具写入，然后按[烧录镜像](/flashing)操作。
 2. **要自己编镜像**：从 [SDK 与源码](/sdk-sources)开始。
-3. **要做底板或外壳**：在[硬件资料](/hardware-files)中取原理图、DXF 和 STEP。
+3. **要做底板或外壳**：在[硬件资料](/hardware-files)中取原理图与版图文件。
 
 ## 板卡索引
 
@@ -47,7 +47,7 @@ TBoard 的系统镜像、SDK 源码、烧录工具和硬件设计资料统一发
 | 瑞芯微官方文档 | 文档中引用的 SoC 外设手册 |
 | SDK 源码 | 与 GitHub 仓库对应的源码包 |
 
-硬件设计文件（原理图、PCB、2D/3D 图纸、BOM）与质检报告已不再放在网盘，改在
+硬件设计文件（原理图、版图与生产文件）已不再放在网盘，改在
 [论坛](https://forum.tboard.org/c/rk3588s/16)发布，见[硬件资料](/hardware-files)。
 
 目录名称与内容会原地更新——请始终取目录中的最新文件，不要使用邮件转发的
@@ -98,4 +98,4 @@ md5sum TBoard-R5A-debian11-Xfce-V1.0.0.img
 - [固件与镜像](/firmware-images) — R5A 的 Debian / Ubuntu 镜像。
 - [工具与驱动](/tools) — RKDevTool、upgrade_tool。
 - [SDK 与源码](/sdk-sources) — manifest、内核、U-Boot。
-- [硬件资料](/hardware-files) — 原理图、DXF、3D、BOM。
+- [硬件资料](/hardware-files) — 原理图与版图文件。

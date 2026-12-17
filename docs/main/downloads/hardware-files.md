@@ -56,10 +56,10 @@ revision is V10.
 
 ## Using the files
 
-- **Mounting**: use the STEP model for the enclosure and keep the antenna area
-  clear — the onboard Wi-Fi antenna must not sit under a metal plate.
-- **Thermals**: the SoC and the LPDDR4 stacks are the hot spots; a heatsink
-  contact area drawing is included in the 2D package.
+- **Mounting**: keep the antenna area clear in the enclosure — the onboard
+  Wi-Fi antenna must not sit under a metal plate.
+- **Thermals**: the SoC and the LPDDR4 stacks are the hot spots; size the
+  heatsink contact area from the component placement in the layout files.
 - **Power**: the Type-C input accepts **5 V – 23 V**. When designing a carrier
   board, keep the input protection and do not back-feed 5 V into the 40-pin
   header.

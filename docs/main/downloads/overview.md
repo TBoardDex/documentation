@@ -19,7 +19,7 @@ hardware design files — is published in the following places:
 |---|---|
 | [Baidu Netdisk (百度网盘)](https://pan.baidu.com/s/1tFGvDcyhq7s8G1umw80iNw?pwd=qf5j) (share code `qf5j`) | Flashing images, tools, chip datasheets |
 | [TBoardDex on GitHub](https://github.com/TBoardDex) | SDK manifest, kernel and U-Boot sources |
-| [Forum](https://forum.tboard.org) | Release announcements, verified checksums, hardware design files and QC reports — see [Hardware Files](/hardware-files) |
+| [Forum](https://forum.tboard.org) | Release announcements, verified checksums and hardware design files — see [Hardware Files](/hardware-files) |
 
 ## Where to start
 
@@ -27,7 +27,7 @@ hardware design files — is published in the following places:
    [Firmware Images](/firmware-images), write it with the tools on
    [Tools & Drivers](/tools), then follow [Flashing](/flashing).
 2. **Building your own image?** Start with [SDK & Sources](/sdk-sources).
-3. **Designing hardware or a carrier board?** Take the schematic, DXF and STEP
+3. **Designing hardware or a carrier board?** Take the schematic and layout
    files from [Hardware Files](/hardware-files).
 
 ## Board index
@@ -50,8 +50,8 @@ TBoard-owned storage and point release notes at the forum.
 | Rockchip official documentation | SoC peripheral manuals referenced by these pages |
 | SDK source code | SDK source packages, matching the GitHub trees |
 
-Hardware design files (schematic, PCB layout, 2D/3D drawings, BOM) and the quality
-inspection reports are no longer on the drive — they are published on the
+Hardware design files (schematic, layout and production files) are no longer on
+the drive — they are published on the
 [forum](https://forum.tboard.org/c/rk3588s/16), see [Hardware Files](/hardware-files).
 
 Folder names and contents are updated in place — always take the newest file
@@ -106,4 +106,4 @@ verify before writing.
 - [Firmware Images](/firmware-images) — Debian / Ubuntu images for the R5A.
 - [Tools & Drivers](/tools) — RKDevTool, upgrade_tool.
 - [SDK & Sources](/sdk-sources) — manifest, kernel, U-Boot.
-- [Hardware Files](/hardware-files) — schematic, DXF, 3D, BOM.
+- [Hardware Files](/hardware-files) — schematic and layout files.

@@ -18,26 +18,26 @@ slug: "/hardware-files"
 
 ## R5A 资料
 
-- [TBoard-R5A_Product_Specification_EN_V1.0.pdf](https://forum.tboard.org/uploads/short-url/jYMzD1U4md4PMMY80cIJoBVSGjD.pdf)
-- [TBoard-R5A_产品规格书_中文版_V1.0.pdf](https://forum.tboard.org/uploads/short-url/aqX5Bg3E4NA0vTQAJPRz7rKphx2.pdf)
-- [原理图TBoard_R5A_V10.pdf](https://forum.tboard.org/uploads/short-url/au3rQb8KHaiX7VmtcwgaLr8SXUW.pdf)
-- [位号图TBoard_R5A_V10.pdf](https://forum.tboard.org/uploads/short-url/c8Yavuftk8crWN1QNNsPKsl3MM5.pdf)
-- [TBoard_R5A_V10_源文件_Cadence.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
-- [TBoard_R5A_V10_源文件_PADS.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
-- [TBoard_R5A_V10_结构文件_DXF.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
-- [TBoard_R5A_V10_生产文件_Gerber.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
-- [TBoard_R5A_V10_生产文件_SMT.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
+- [`TBoard-R5A_Product_Specification_EN_V1.0.pdf`](https://forum.tboard.org/uploads/short-url/jYMzD1U4md4PMMY80cIJoBVSGjD.pdf)
+- [`TBoard-R5A_产品规格书_中文版_V1.0.pdf`](https://forum.tboard.org/uploads/short-url/aqX5Bg3E4NA0vTQAJPRz7rKphx2.pdf)
+- [`原理图TBoard_R5A_V10.pdf`](https://forum.tboard.org/uploads/short-url/au3rQb8KHaiX7VmtcwgaLr8SXUW.pdf)
+- [`位号图TBoard_R5A_V10.pdf`](https://forum.tboard.org/uploads/short-url/c8Yavuftk8crWN1QNNsPKsl3MM5.pdf)
+- [`TBoard_R5A_V10_源文件_Cadence.zip`](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
+- [`TBoard_R5A_V10_源文件_PADS.zip`](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
+- [`TBoard_R5A_V10_结构文件_DXF.zip`](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
+- [`TBoard_R5A_V10_生产文件_Gerber.zip`](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
+- [`TBoard_R5A_V10_生产文件_SMT.zip`](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5a-v10%2F48)
 
 ## R5B 资料
 
-- [TBoard-R5B_产品规格书_中文版_V1.0.pdf](https://forum.tboard.org/uploads/short-url/1KTOUF1XQnmY4Rf6V2zIqS9jDZy.pdf)
-- [TBoard-R5B_Product_Specification_EN_V1.0.pdf](https://forum.tboard.org/uploads/short-url/hJGAIMUDNPnrJD2MAyevaSwu6jP.pdf)
-- [原理图TBoard_R5B-B_V10_261117.pdf](https://forum.tboard.org/uploads/short-url/kPzEYToN5XHDcKB9wTQ1TCAi4J8.pdf)
-- [位号图TBoard_R5B-B_V10_261117.pdf](https://forum.tboard.org/uploads/short-url/pkPfeDtMoi9WBwWCGhedpUprtrE.pdf)
-- [TBoard_R5B_V10_源文件_Cadence.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5b-v10%2F49)
-- [TBoard_R5B_V10_源文件_PADS.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5b-v10%2F49)
-- [TBoard_R5B_V10_生产文件_Gerber.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5b-v10%2F49)
-- [TBoard_R5B_V10_生产文件_SMT.zip](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5b-v10%2F49)
+- [`TBoard-R5B_产品规格书_中文版_V1.0.pdf`](https://forum.tboard.org/uploads/short-url/1KTOUF1XQnmY4Rf6V2zIqS9jDZy.pdf)
+- [`TBoard-R5B_Product_Specification_EN_V1.0.pdf`](https://forum.tboard.org/uploads/short-url/hJGAIMUDNPnrJD2MAyevaSwu6jP.pdf)
+- [`原理图TBoard_R5B-B_V10_261117.pdf`](https://forum.tboard.org/uploads/short-url/kPzEYToN5XHDcKB9wTQ1TCAi4J8.pdf)
+- [`位号图TBoard_R5B-B_V10_261117.pdf`](https://forum.tboard.org/uploads/short-url/pkPfeDtMoi9WBwWCGhedpUprtrE.pdf)
+- [`TBoard_R5B_V10_源文件_Cadence.zip`](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5b-v10%2F49)
+- [`TBoard_R5B_V10_源文件_PADS.zip`](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5b-v10%2F49)
+- [`TBoard_R5B_V10_生产文件_Gerber.zip`](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5b-v10%2F49)
+- [`TBoard_R5B_V10_生产文件_SMT.zip`](https://forum.tboard.org/login?redirect=%2Ft%2Ftboard-r5b-v10%2F49)
 
 引脚级信息见 [R5A 40-PIN 引脚定义](/r5a-pinout)，本页只介绍可下载的文档。
 

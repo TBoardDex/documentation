@@ -21,7 +21,7 @@ slug: "/r5a-usb"
 其中一个 USB 3.0 Type-A 口接在 SoC 的 OTG 控制器（`usbdrd_dwc3_0`）上，是
 **烧录口**：板卡处于 Maskrom 或 Loader 模式时，用 A-to-A 线把它接到 PC 即可烧录。
 
-运行中的系统里该控制器被配置为 **host**（`rk3588s-TBoard-R5A.dts` 中
+运行中的系统里该控制器被配置为 **host**（`rk3588s-TBoard-R5A-usb.dtsi` 中
 `dr_mode = "host"`，`peripheral` 那行被注释掉），因此这个口就是普通 Type-A
 主机口，不会出现设备（gadget）节点。要把它当 USB 设备用（gadget、RNDIS 网卡、
 ADB），需改节点后重新烧写：
@@ -35,6 +35,50 @@ ADB），需改节点后重新烧写：
 
 烧录本身不依赖这个设置——Maskrom 由 SoC ROM 处理，Loader 由 U-Boot 处理，都发生
 在 Linux 启动之前。
+
+## 设备树配置（DTS）
+
+各端口、PHY 与 VBUS 开关位于 `rk3588s-TBoard-R5A-usb.dtsi`（由板级 dts 引入）：
+
+```dts
+/* rk3588s-TBoard-R5A-usb.dtsi */
+vcc5v0_host: vcc5v0-host {              /* USB2 host VBUS，GPIO3_C0 */
+    compatible = "regulator-fixed";
+    regulator-name = "vcc5v0_host";
+    enable-active-high;
+    gpio = <&gpio3 RK_PC0 GPIO_ACTIVE_HIGH>;
+    vin-supply = <&vcc5v0_sys>;
+};
+
+vcc5v0_otg: vcc5v0-otg {                /* USB3/OTG VBUS，GPIO3_C1 */
+    compatible = "regulator-fixed";
+    regulator-name = "vcc5v0_otg";
+    enable-active-high;
+    gpio = <&gpio3 RK_PC1 GPIO_ACTIVE_HIGH>;
+    vin-supply = <&vcc5v0_sys>;
+};
+
+&u2phy0 { status = "okay"; };
+&u2phy2 { status = "okay"; };
+&u2phy3 { status = "okay"; };
+&u2phy0_otg { vbus-supply = <&vcc5v0_otg>; status = "okay"; };
+&u2phy2_host { phy-supply = <&vcc5v0_host>; status = "okay"; };
+&u2phy3_host { status = "okay"; };
+
+&usb_host0_ehci { status = "okay"; };
+&usb_host0_ohci { status = "okay"; };
+&usb_host1_ehci { status = "okay"; };
+&usb_host1_ohci { status = "okay"; };
+
+&usbdp_phy0 { rockchip,dp-lane-mux = <0 1>; status = "okay"; }; /* USB3 + DP0 */
+&usbdrd3_0 { status = "okay"; };
+&usbdrd_dwc3_0 { dr_mode = "host"; status = "okay"; };
+&usbhost3_0 { status = "okay"; };
+&usbhost_dwc3_0 { dr_mode = "host"; status = "okay"; };
+```
+
+`usbdp_phy0` 被 USB3 主机与 DP0 共用（`dp-lane-mux` 的 lane 承载 DisplayPort
+信号）。不要禁用它——它同时支撑两个 USB 3.0 口与 Mini DP。
 
 ## 供电
 

@@ -13,14 +13,20 @@
   "Hardware Open Source License": "硬件开源协议",
   "Home": "首页",
   "Licenses": "许可协议",
+  "Network": "网络与无线",
   "Others": "其他",
+  "Orange Pi CM5 Tablet": "Orange Pi CM5 Tablet",
   "Overview": "概览",
+  "Power": "电源与存储",
   "Projects": "项目案例",
   "Quick Start": "快速上手",
   "R5A (RK3588S)": "R5A（RK3588S）",
   "R5B (RK3588S)": "R5B（RK3588S）",
+  "Reference Carriers": "参考底板",
   "SDK & Sources": "SDK 与源码",
   "Software Open Source License": "软件开源协议",
   "Tools & Drivers": "工具与驱动",
-  "UART & Serial": "UART 与串口"
+  "UART & Serial": "UART 与串口",
+  "USB / Type-C": "USB / Type-C",
+  "26-pin header": "26-pin 排针"
 }

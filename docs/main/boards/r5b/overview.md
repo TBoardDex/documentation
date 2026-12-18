@@ -103,8 +103,20 @@ SoC surface temperature after assembly.
 Factory images: Debian / Ubuntu. See [Downloads](/downloads) for images, SDK  
 source and device tree.
 
+## Reference carrier board
+
+R5B needs a carrier board to expose any I/O. The module is currently brought up
+and debugged on a reference carrier board. Its device tree provides HDMI + DP
+(Type-C alt mode) + a 800×1280 MIPI-DSI touch panel, ES8388 audio with dual
+speaker amps, two IMX219 cameras, a full-featured USB-C port (FUSB302 PD + DP
+alt mode), AP6256 Wi-Fi / Bluetooth, an M.2 NVMe slot, battery charging
+(SC89890) and an RTC.
+
+The complete peripheral-to-device-tree map, with DTS snippets, is on the
+[Reference carrier](/r5b-orangepi-cm5-tablet) page.
+
 ## Related pages
 
 - [Board-to-board pinout](/r5b-pinout) — connector definitions.
-- [Software and BSP](/r5b-software) — images, device tree layout and downloads.
-- [Hardware notes](/r5b-hardware-notes) — measurements still to be taken.
+- [Reference carrier](/r5b-orangepi-cm5-tablet) — device tree and peripheral map of the
+  reference carrier board.

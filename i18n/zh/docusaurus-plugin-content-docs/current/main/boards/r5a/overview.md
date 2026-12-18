@@ -34,8 +34,8 @@ HDMI、DP、USB 3.0、MIPI CSI/DSI、40-pin 排针等完整接口，四角带圆
 | 无线 | 板载 AIC8800 —— Wi-Fi 6（802.11a/b/g/n/ac/ax），4-bit SDIO @ 50 MHz，板载天线；蓝牙 5.2 走 `uart9m2` |
 | 以太网 | 1× RJ45 网口 —— Realtek RTL8111/8168（PCIe），系统内接口名为 `enP4p65s0` |
 | 视频输出 | 1× Micro HDMI（8Kp60），1× Mini DP（4Kp60） |
-| 摄像头 | 1× MIPI CSI（兼容 IMX219 模组），ISP 最高 4800 万像素；默认设备树未启用任何摄像头 sensor |
-| 显示 | 1× MIPI DSI（15-pin FFC）；默认设备树无 panel 节点且背光已禁用 |
+| 摄像头 | 1× MIPI CSI（兼容 IMX219 模组），ISP 最高 4800 万像素；默认设备树在 I2C8 上启用一路 IMX219（`rpi-camera-v2`） |
+| 显示 | 1× MIPI DSI（15-pin FFC）；默认设备树在 DSI0 上启用树莓派 7 英寸 800×480 触摸屏 |
 | USB | 2× USB 3.0，2× USB 2.0，1× USB Type-C（仅供电） |
 | 音频 | ES8316 编解码器，3.5 mm 耳机接口（带麦克风） |
 | 40-pin 排针 | GPIO / UART / I2C / SPI / PWM / CAN，3.3 V 逻辑（见 [40-PIN Pinout](/r5a-pinout)） |
@@ -131,9 +131,9 @@ R5A **优先从 eMMC 启动**，其次才是 microSD。卡槽里残留旧镜像�
 | 以太网 | Realtek RTL8111/8168 走 PCIe（`r8168`，PCI ID `10ec:8168`），接口名 **`enP4p65s0`**，不是 `eth0` |
 | 无线 | **AIC8800**，4-bit SDIO @ 50 MHz（`wifi_chip_type = "aic8800"`，SDIO ID `5449:0145`）；蓝牙 5.2 走 `uart9m2` |
 | eMMC | `mmcblk0` 约 58.2 GiB 可用（64 GB 模组），HS400 |
-| 显示 | HDMI-A-1 `connected`、DP-1 `disconnected`；未添加 panel 节点前没有 DSI connector |
+| 显示 | HDMI-A-1 `connected`、DP-1 `disconnected`；DSI0 驱动树莓派 7 英寸触摸屏（`rpi_panel`，I2C4 `0x45`） |
 | SPI | `&spi2` 上挂着 RK806 PMIC（`spi2.0`）；没有 `/dev/spidev*`；SPI0/3/4 均关闭 |
-| 摄像头 | 没有 CSI sensor 节点，也没有 `/dev/media*`，只有 VPU 节点 `/dev/video-dec0` 与 `/dev/video-enc0` |
+| 摄像头 | I2C8 `0x10` 上的 IMX219（`rpi-camera-v2`）→ `csi2_dphy1` → ISP0；`/dev/media*` 暴露 `rkcif`/`rkisp` 通路 |
 | 指示灯 | `led1-r`（红）与 `led2-g`（绿） |
 | RTC | `rtc0` = `rtc-hym8563 6-0051`；没有备份电池时时钟会回到 2021-01-01 |
 | 看门狗 | 默认设备树中不存在，见[其他](/others)页的看门狗小节 |

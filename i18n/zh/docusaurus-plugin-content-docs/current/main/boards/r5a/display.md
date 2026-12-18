@@ -23,19 +23,79 @@ slug: "/r5a-display"
 使能脚为 GPIO4_B6；DP0 由 VP2 驱动，经 Type-C 侧的 `usbdp_phy0` 引出 2 条
 lane（`dp-lane-mux = <0 1>`）。
 
-## 启用 DSI 屏幕
+## MIPI DSI 屏幕
 
-1. 先断电——DSI 接口不支持热插拔。
-2. 按丝印标示的方向插入 FFC（金手指朝向要看清），再压紧锁扣。
-3. 屏幕逻辑电源与背光来自 40-pin 排针（Pin 1 或 17 为 3.3 V，Pin 2 或 4 为
-   5 V）以及屏幕自带的升压电路——接线前先看屏幕规格书。
-4. 手动修改板级 dts 配置，写入与屏幕匹配的面板节点（面板时序、DSI host 等
-   参数），重新编译并烧写内核镜像。出厂设备树（`rk3588s-TBoard-R5A.dts`）
-   不含任何 DSI 面板节点，但屏幕供电（`vcc3v3_lcd_n`，GPIO3_C2）与背光
-   （PWM13，40 kHz，`&backlight`，默认关闭）已有模板可参考。
+默认镜像已配置一块面板：**树莓派官方 7 英寸 800×480 触摸屏**（TC358762 DSI→DPI
+桥接芯片，不是普通 DCS 面板），由 `panel-raspberrypi-touchscreen.c`
+（`CONFIG_DRM_PANEL_RASPBERRYPI_TOUCHSCREEN`）驱动。它挂在 DSI0（VP3），供电 /
+背光 MCU 与触摸控制器挂在 I2C4（复用 M3）：
 
-面板时序与分辨率一一对应（例如 1200x1920），请选择与屏幕规格书完全一致的
-参数。状态检查与多屏布局命令见[显示输出](/display)。
+| 项目 | 取值 |
+|---|---|
+| 面板桥接 | TC358762，`raspberrypi,7inch-touchscreen-panel`，I2C4 `0x45` |
+| 触摸 | FT5406 兼容，I2C4 `0x38`，软件轮询（无 TP_INT / TP_RST） |
+| 屏幕供电 | `vcc3v3_lcd_n` 固定稳压器，GPIO3_C2 高有效（`LCD_PWREN_H`） |
+| DSI host | `&dsi0`（VP3），`rockchip,lane-rate = <800>` Mbps |
+
+DSI 连接器（CON15）**不支持热插拔**——连接 FFC 前必须先断电。
+
+## 设备树配置（DTS）
+
+面板位于 `rk3588s-TBoard-R5A-display.dtsi`（由板级 dts 引入）。关键节点如下：
+
+```dts
+/* rk3588s-TBoard-R5A-display.dtsi */
+vcc3v3_lcd_n: vcc3v3-lcd0-n {
+    compatible = "regulator-fixed";
+    regulator-name = "vcc3v3_lcd0_n";
+    regulator-boot-on;
+    regulator-always-on;
+    enable-active-high;
+    gpio = <&gpio3 RK_PC2 GPIO_ACTIVE_HIGH>;
+    vin-supply = <&vcc_3v3_s3>;
+    pinctrl-names = "default";
+    pinctrl-0 = <&lcd_pwr_en_gpio>;
+};
+
+&i2c4 {
+    status = "okay";
+    pinctrl-names = "default";
+    pinctrl-0 = <&i2c4m3_xfer>;
+
+    rpi_panel: lcd@45 {
+        compatible = "raspberrypi,7inch-touchscreen-panel";
+        reg = <0x45>;
+        port {
+            panel_dsi_in: endpoint {
+                remote-endpoint = <&dsi0_out_panel>;
+            };
+        };
+    };
+
+    touchscreen@38 {
+        compatible = "edt,edt-ft5406";
+        reg = <0x38>;
+        touchscreen-size-x = <800>;
+        touchscreen-size-y = <480>;
+        touchscreen-inverted-x;
+        touchscreen-inverted-y;
+    };
+};
+
+&dsi0 {
+    status = "okay";
+    rockchip,lane-rate = <800>;   /* Mbps —— 为 TC358762 预留约 11% 余量 */
+    /* port@1 endpoint -> panel_dsi_in */
+};
+
+&dsi0_in_vp3 { status = "okay"; };
+&route_dsi0 { status = "okay"; connect = <&vp3_out_dsi0>; };
+```
+
+HDMI0 由 VP0、DP0 由 VP2 驱动，因此 DSI 面板使用空闲的 **VP3**。面板通过
+I2C `0x45` 给桥接芯片供电，并用 DSI 通用写命令配置 TC358762——普通的 DCS 初始化
+时序（`simple-panel-dsi`）对这块面板**不适用**。状态检查与多屏布局命令见
+[显示输出](/display)。
 
 ## 相关页面
 

@@ -41,6 +41,65 @@ slug: "/r5a-audio"
 ES8316 挂在 I2C7（地址 `0x10`）；耳机麦克风走 codec 的 MIC2 通道，插拔检测与
 线控按键（播放 / 暂停）由 SARADC 通道 3 完成。
 
+## 设备树配置（DTS）
+
+三张声卡与 ES8316 codec 位于 `rk3588s-TBoard-R5A-audio.dtsi`（由板级 dts
+引入）：
+
+```dts
+/* rk3588s-TBoard-R5A-audio.dtsi */
+dp0_sound: dp0-sound {
+    compatible = "rockchip,hdmi";
+    rockchip,card-name = "rockchip-dp0";
+    rockchip,mclk-fs = <512>;
+    rockchip,cpu = <&spdif_tx2>;
+    rockchip,codec = <&dp0 1>;
+};
+
+hdmi0_sound: hdmi0-sound {
+    compatible = "rockchip,hdmi";
+    rockchip,mclk-fs = <128>;
+    rockchip,card-name = "rockchip-hdmi0";
+    rockchip,cpu = <&i2s5_8ch>;
+    rockchip,codec = <&hdmi0>;
+};
+
+es8316_sound: es8316-sound {
+    compatible = "rockchip,multicodecs-card";
+    rockchip,card-name = "rockchip-es8316";
+    rockchip,format = "i2s";
+    rockchip,mclk-fs = <256>;
+    rockchip,cpu = <&i2s0_8ch>;
+    rockchip,codec = <&es8316>;
+    rockchip,audio-routing =
+        "Headphone", "HPOL",
+        "Headphone", "HPOR",
+        "MIC2", "Headset Mic";
+};
+
+&i2s0_8ch { status = "okay"; };
+&i2s5_8ch { status = "okay"; };
+&spdif_tx2 { status = "okay"; };
+
+&i2c7 {
+    status = "okay";
+    pinctrl-names = "default";
+    pinctrl-0 = <&i2c7m0_xfer>;
+
+    es8316: es8316@10 {
+        compatible = "everest,es8316";
+        reg = <0x10>;
+        clocks = <&mclkout_i2s0>;
+        clock-names = "mclk";
+        assigned-clocks = <&mclkout_i2s0>;
+        assigned-clock-rates = <12288000>;
+    };
+};
+```
+
+`rockchip,mclk-fs` 表示 MCLK 与采样率的比值：DP0 = 512、HDMI0 = 128、
+ES8316 = 256（基于 12.288 MHz 的 `mclkout_i2s0`）。codec 挂在 I2C7，地址 `0x10`。
+
 ## 快速测试
 
 ```bash

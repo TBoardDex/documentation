@@ -87,8 +87,16 @@ RK3588S 模块的数值——各家的电源预算和上电时序并不相同。
 
 出厂镜像：Debian / Ubuntu。镜像、SDK 源码和设备树见[资料下载](/downloads)。
 
+## 参考底板
+
+R5B 要引出任何 I/O 都需要底板。当前核心板在一块参考底板上调试，其设备树提供
+HDMI + DP（Type-C alt mode）+ 800×1280 MIPI-DSI 触摸屏、ES8388 音频加双喇叭功放、
+两个 IMX219 摄像头、一个全功能 USB-C 口（FUSB302 PD + DP alt mode）、AP6256 Wi-Fi
+/ 蓝牙、M.2 NVMe 插槽、电池充电（SC89890）和 RTC。
+
+完整的外设到设备树映射与 DTS 片段见[参考底板](/r5b-orangepi-cm5-tablet)页。
+
 ## 相关页面
 
 - [板对板连接器](/r5b-pinout) —— 连接器定义。
-- [软件与 BSP](/r5b-software) —— 镜像、设备树分层与下载入口。
-- [硬件实测](/r5b-hardware-notes) —— 尚待实测的项目。
+- [参考底板](/r5b-orangepi-cm5-tablet) —— 参考底板的设备树与外设映射。

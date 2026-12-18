@@ -1,0 +1,49 @@
+---
+title: "26-pin 排针"
+sidebar_label: "26-pin 排针"
+sidebar_position: 8
+slug: "/r5b-orangepi-cm5-tablet-26pin"
+---
+
+# 26-pin 排针
+
+参考底板引出一个 **26-pin GPIO 扩展排针**（`CON1`、`DIP26-254`，2.54 mm 间距）。
+信号定义来自原理图 `OPI CM5 BASE-TABLET_V1_1_SCH.pdf` 第 13 页「EXT I/O」。
+
+电源引脚为 `VCC3V3_OUT`（3.3 V，1 A）与 `VCC5V0_OUT`（5 V，5 A）。所有 IO 引脚
+均为 3.3 V 电平，**不**兼容 5 V。每个 GPIO 引脚都能当作普通 GPIO 使用；信号名
+下方列出的是可选的复用功能。同一引脚同一时刻只能承载一种功能。
+
+## 引脚定义
+
+`GPIO no.` 是 Linux 全局（sysfs）编号：`32 × bank + 8 × port + pin`，例如
+GPIO1_B7 = 32×1 + 8×1 + 7 = **47**。复用功能里的 `_M0/_M1/_M2 …` 后缀是编辑
+设备树时使用的引脚复用（pin-mux）编号。
+
+奇数引脚在左、偶数引脚在右；每个信号名下方第二行列出了该引脚的复用功能。
+
+| 信号（奇数） | GPIO no. | 引脚 | 引脚 | GPIO no. | 信号（偶数） |
+|---:|:---:|:---:|:---:|:---:|:---|
+| <PinFunc kind="power">3V3</PinFunc> | — | <PinNum>1</PinNum> | <PinNum>2</PinNum> | — | <PinFunc kind="power">5V0</PinFunc> |
+| <PinFunc>GPIO1_B7</PinFunc><br/><PinFunc>MIPI_CAMERA2_CLK_M0</PinFunc> · <PinFunc>SPDIF1_TX_M0</PinFunc> · <PinFunc>I2C5_SDA_M3</PinFunc> · <PinFunc>UART1_RX_M1</PinFunc> · <PinFunc>PWM13_M2</PinFunc> | 47 | <PinNum>3</PinNum> | <PinNum>4</PinNum> | — | <PinFunc kind="power">5V0</PinFunc> |
+| <PinFunc>GPIO1_B6</PinFunc><br/><PinFunc>MIPI_CAMERA1_CLK_M0</PinFunc> · <PinFunc>SPDIF0_TX_M0</PinFunc> · <PinFunc>I2C5_SCL_M3</PinFunc> · <PinFunc>UART1_TX_M1</PinFunc> | 46 | <PinNum>5</PinNum> | <PinNum>6</PinNum> | — | <PinFunc kind="gnd">GND</PinFunc> |
+| <PinFunc>GPIO1_A3</PinFunc><br/><PinFunc>I2C4_SCL_M3</PinFunc> · <PinFunc>UART6_CTSN_M1</PinFunc> · <PinFunc>PWM1_M2</PinFunc> · <PinFunc>SPI4_CS0_M2</PinFunc> | 35 | <PinNum>7</PinNum> | <PinNum>8</PinNum> | 56 | <PinFunc>GPIO1_D0</PinFunc><br/><PinFunc>I2S0_SDO1</PinFunc> · <PinFunc>I2C7_SCL_M0</PinFunc> · <PinFunc>UART6_TX_M2</PinFunc> · <PinFunc>SPI1_MISO_M2</PinFunc> |
+| <PinFunc kind="gnd">GND</PinFunc> | — | <PinNum>9</PinNum> | <PinNum>10</PinNum> | 57 | <PinFunc>GPIO1_D1</PinFunc><br/><PinFunc>I2S0_SDO2</PinFunc> · <PinFunc>I2S0_SDI3</PinFunc> · <PinFunc>PDM0_SDI1_M0</PinFunc> · <PinFunc>I2C7_SDA_M0</PinFunc> · <PinFunc>UART6_RX_M2</PinFunc> · <PinFunc>SPI1_MOSI_M2</PinFunc> |
+| <PinFunc>GPIO1_D2</PinFunc><br/><PinFunc>I2S0_SDO3</PinFunc> · <PinFunc>I2S0_SDI2</PinFunc> · <PinFunc>PDM0_SDI2_M0</PinFunc> · <PinFunc>I2C1_SCL_M4</PinFunc> · <PinFunc>UART4_TX_M0</PinFunc> · <PinFunc>PWM0_M1</PinFunc> · <PinFunc>SPI1_CLK_M2</PinFunc> | 58 | <PinNum>11</PinNum> | <PinNum>12</PinNum> | 34 | <PinFunc>GPIO1_A2</PinFunc><br/><PinFunc>I2C4_SDA_M3</PinFunc> · <PinFunc>UART6_RTSN_M1</PinFunc> · <PinFunc>PWM0_M2</PinFunc> · <PinFunc>SPI4_CLK_M2</PinFunc> |
+| <PinFunc>GPIO1_D3</PinFunc><br/><PinFunc>I2S0_SDI1</PinFunc> · <PinFunc>PDM0_SDI3_M0</PinFunc> · <PinFunc>I2C1_SDA_M4</PinFunc> · <PinFunc>UART4_RX_M0</PinFunc> · <PinFunc>PWM1_M1</PinFunc> · <PinFunc>SPI1_CS0_M2</PinFunc> | 59 | <PinNum>13</PinNum> | <PinNum>14</PinNum> | — | <PinFunc kind="gnd">GND</PinFunc> |
+| <PinFunc>GPIO1_B0</PinFunc><br/><PinFunc>PDM1_SDI1_M1</PinFunc> · <PinFunc>SPI2_CS1_M0</PinFunc> | 40 | <PinNum>15</PinNum> | <PinNum>16</PinNum> | 36 | <PinFunc>GPIO1_A4</PinFunc><br/><PinFunc>SPI2_MISO_M0</PinFunc> |
+| <PinFunc kind="power">3V3</PinFunc> | — | <PinNum>17</PinNum> | <PinNum>18</PinNum> | 38 | <PinFunc>GPIO1_A6</PinFunc><br/><PinFunc>SPI2_CLK_M0</PinFunc> |
+| <PinFunc>GPIO1_B2</PinFunc><br/><PinFunc>SPI0_MOSI_M2</PinFunc> · <PinFunc>UART4_RX_M2</PinFunc> · <PinFunc>PDM1_SDI3_M1</PinFunc> | 42 | <PinNum>19</PinNum> | <PinNum>20</PinNum> | — | <PinFunc kind="gnd">GND</PinFunc> |
+| <PinFunc>GPIO1_B1</PinFunc><br/><PinFunc>SPI0_MISO_M2</PinFunc> · <PinFunc>PDM1_SDI2_M1</PinFunc> | 41 | <PinNum>21</PinNum> | <PinNum>22</PinNum> | 39 | <PinFunc>GPIO1_A7</PinFunc><br/><PinFunc>PWM13_IR_M3</PinFunc> · <PinFunc>SPI2_CS0_M0</PinFunc> · <PinFunc>PDM0_SDI0_M1</PinFunc> · <PinFunc>PCIE20X1_1_PERSTN_M2</PinFunc> |
+| <PinFunc>GPIO1_B3</PinFunc><br/><PinFunc>SPI0_CLK_M2</PinFunc> · <PinFunc>UART4_TX_M2</PinFunc> · <PinFunc>PDM1_CLK1_M1</PinFunc> | 43 | <PinNum>23</PinNum> | <PinNum>24</PinNum> | 44 | <PinFunc>GPIO1_B4</PinFunc><br/><PinFunc>SPI0_CS0_M2</PinFunc> · <PinFunc>UART7_RX_M2</PinFunc> · <PinFunc>PDM1_CLK0_M1</PinFunc> |
+| <PinFunc kind="gnd">GND</PinFunc> | — | <PinNum>25</PinNum> | <PinNum>26</PinNum> | 45 | <PinFunc>GPIO1_B5</PinFunc><br/><PinFunc>SPI0_CS1_M2</PinFunc> · <PinFunc>UART7_TX_M2</PinFunc> |
+
+## 引出的总线
+
+| 总线 | 引脚 | GPIO |
+|---|---|---|
+| I2C5 | 3（SDA）、5（SCL） | GPIO1_B7、GPIO1_B6 |
+| UART6 | 8（TX）、10（RX） | GPIO1_D0、GPIO1_D1 |
+| SPI0 | 19（MOSI）、21（MISO）、23（CLK）、24（CE0）、26（CE1） | GPIO1_B2、GPIO1_B1、GPIO1_B3、GPIO1_B4、GPIO1_B5 |
+| 电源 | 1、17（3.3V）；2、4（5V） | — |
+| 地 | 6、9、14、20、25 | — |

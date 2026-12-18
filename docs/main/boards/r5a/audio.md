@@ -44,6 +44,66 @@ The ES8316 sits on I2C7 (address `0x10`); the headset microphone uses the
 codec's MIC2 input, and jack detection plus the play/pause media key are
 handled on SARADC channel 3.
 
+## Device tree configuration (DTS)
+
+The three sound cards and the ES8316 codec live in
+`rk3588s-TBoard-R5A-audio.dtsi` (included from the board dts):
+
+```dts
+/* rk3588s-TBoard-R5A-audio.dtsi */
+dp0_sound: dp0-sound {
+    compatible = "rockchip,hdmi";
+    rockchip,card-name = "rockchip-dp0";
+    rockchip,mclk-fs = <512>;
+    rockchip,cpu = <&spdif_tx2>;
+    rockchip,codec = <&dp0 1>;
+};
+
+hdmi0_sound: hdmi0-sound {
+    compatible = "rockchip,hdmi";
+    rockchip,mclk-fs = <128>;
+    rockchip,card-name = "rockchip-hdmi0";
+    rockchip,cpu = <&i2s5_8ch>;
+    rockchip,codec = <&hdmi0>;
+};
+
+es8316_sound: es8316-sound {
+    compatible = "rockchip,multicodecs-card";
+    rockchip,card-name = "rockchip-es8316";
+    rockchip,format = "i2s";
+    rockchip,mclk-fs = <256>;
+    rockchip,cpu = <&i2s0_8ch>;
+    rockchip,codec = <&es8316>;
+    rockchip,audio-routing =
+        "Headphone", "HPOL",
+        "Headphone", "HPOR",
+        "MIC2", "Headset Mic";
+};
+
+&i2s0_8ch { status = "okay"; };
+&i2s5_8ch { status = "okay"; };
+&spdif_tx2 { status = "okay"; };
+
+&i2c7 {
+    status = "okay";
+    pinctrl-names = "default";
+    pinctrl-0 = <&i2c7m0_xfer>;
+
+    es8316: es8316@10 {
+        compatible = "everest,es8316";
+        reg = <0x10>;
+        clocks = <&mclkout_i2s0>;
+        clock-names = "mclk";
+        assigned-clocks = <&mclkout_i2s0>;
+        assigned-clock-rates = <12288000>;
+    };
+};
+```
+
+`rockchip,mclk-fs` encodes the MCLK-to-sample-rate ratio: DP0 = 512, HDMI0 =
+128, ES8316 = 256 (at the 12.288 MHz `mclkout_i2s0`). The codec is on I2C7 at
+`0x10`.
+
 ## Quick test
 
 ```bash

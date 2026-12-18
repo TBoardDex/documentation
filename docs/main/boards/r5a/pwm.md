@@ -24,13 +24,15 @@ unchanged to the R5A. This page lists the channels the header exposes.
 
 Stock device tree notes: PWM2 already drives the onboard fan (`fan0`,
 `pwm-fan`, 1 kHz) — remove the fan node before repurposing pin 32; PWM13 (M2)
-is reserved for the DSI panel backlight (`&backlight`, 40 kHz, disabled);
-PWM15 (M0) is set up as an IR remote receiver (`rockchip,remotectl-pwm`, with
-a key table, disabled).
+is enabled (`status = "okay"`, `pwm13m2_pins`) but has no consumer — the DSI
+panel backlight is driven by the panel's own I2C MCU, not PWM; PWM15 (M0) is
+set up as an IR remote receiver (`rockchip,remotectl-pwm`, with a key table,
+disabled).
 
 ## Device tree configuration (DTS)
 
-Every channel except PWM2 (the onboard fan) is off in the default image.
+Every channel except PWM2 (the onboard fan) and PWM13 (enabled, no consumer)
+is off in the default image.
 Enabling a channel means editing the board dts by hand to configure the
 controller node, then rebuilding and flashing the kernel image. Enabling PWM2
 (pin 32, mux M1) for example (remove the fan node first):

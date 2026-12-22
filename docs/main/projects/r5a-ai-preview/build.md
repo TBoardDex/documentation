@@ -13,8 +13,6 @@ Follow the [R5A quick start](/quick-start) to [download](/download-firmware), [f
 
 ![Wired LAN layout](/img/r5a-ai-build.svg)
 
-*Wired LAN layout · Illustration, not a capture. Replacement size 1200 × 675 px (16:9).*
-
 Replace the example board address `192.168.1.50` and camera addresses `.51` and `.52` with the actual DHCP leases. Reserve the board address if possible. Start with the wired address if Wi-Fi and Ethernet share a subnet.
 
 ## 2. Check the board

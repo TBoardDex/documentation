@@ -22,23 +22,23 @@ systemctl is-active r5a-preview
 
 `setup.sh` creates `key.pem`, `cert.pem` and `access` under `live/` and preserves existing files. Record the certificate SHA-256 fingerprint and protect the access code. The service survives SSH disconnects. It does not start at boot.
 
+Switch between **English** and **中文** in the login dialog or the top-right corner of the preview. The browser remembers your choice. Append `#lang=en` or `#lang=zh` to the board URL to open a specific language.
+
 ## 2. Connect the first feed
 
 1. Open `https://192.168.1.50:8443/`. The browser may flag the self-signed certificate. Verify the fingerprint and address against the board before trusting it and entering the access code.
-2. Click **接入摄像头** (Add camera). Allow about two seconds for discovery. Select a trusted unit and enter its camera credentials. If missing, enter its IPv4 address manually. Activate the camera first and use the same subnet as the board.
-3. Check **取流设置** (Stream settings). The typical Hikvision main stream path is `/Streaming/Channels/101`. Enter only the path and use the separate credential fields. This version supports H.264 over TCP on port 554.
-4. Click **连接并预览** (Connect). Wait for `1 / 1 在线` and verify motion before enabling AI.
+2. Click **Add camera**. Allow about two seconds for discovery. Select a trusted unit and enter its camera credentials. If missing, enter its IPv4 address manually. Activate the camera first and use the same subnet as the board.
+3. Check **Stream settings**. The typical Hikvision main stream path is `/Streaming/Channels/101`. Enter only the path and use the separate credential fields. This version supports H.264 over TCP on port 554.
+4. Click **Connect and preview**. Wait for `1 / 1 online` and verify motion before enabling AI.
 
-![Dual browser preview mockup](/img/r5a-ai-run.svg)
-
-*Dual browser preview mockup · Illustration, not a capture. Replacement size 1200 × 675 px (16:9).*
+![Entrance and aisle feeds with attributes for the selected channel](/img/r5a-ai-run-en.png)
 
 ## 3. Dual view, overlays and HDMI
 
-- Add the second camera. Confirm `2 / 2 在线` and motion in both panes. Add cameras separately if credentials differ.
-- Click **开启 AI** (Enable AI) on one channel. Have a test participant enter the view. Check boxes, IDs, count and the side panel for upper and lower garment colors, style, backpack, glasses, hat and mask. Select the other pane to switch the panel.
+- Add the second camera. Confirm `2 / 2 online` and motion in both panes. Add cameras separately if credentials differ.
+- Click **Enable AI** on one channel. Have a test participant enter the view. Check boxes, IDs, count and the side panel for upper and lower garment colors, style, backpack, glasses, hat and mask. Select the other pane to switch the panel.
 - The header reports board CPU, NPU, decoder and memory load. NPU and decoder values are averages across their respective cores. Expand for per-core readings, highest temperature and the last 60 samples.
-- For HDMI, log into the Wayland desktop and check `test -S /run/user/1000/wayland-0 && echo OK`. Select a feed and click **同步到 HDMI** (Sync to HDMI). Channel and overlay changes follow that page. Closing the browser leaves the last feed live. Sync again from a new page to take control.
+- For HDMI, log into the Wayland desktop and check `test -S /run/user/1000/wayland-0 && echo OK`. Select a feed and click **Sync to HDMI**. Channel and overlay changes follow that page. Closing the browser leaves the last feed live. Sync again from a new page to take control.
 
 ## 4. Diagnose and stop
 

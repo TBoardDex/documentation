@@ -20,4 +20,4 @@
 <text x="440" y="333" font-size="23" fill="#edf6ff">MPP     H.264 decode</text>
 <text x="440" y="393" font-size="23" fill="#edf6ff">NPU     Detect + CLIP</text>
 <text x="440" y="453" font-size="23" fill="#edf6ff">Web     JPEG + overlays</text>
-<text x="52" y="627" font-size="18" fill="#91abc6">ILLUSTRATION     /     1200 × 675 px</text></svg>
+</svg>

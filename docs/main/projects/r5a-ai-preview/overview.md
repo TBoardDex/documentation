@@ -9,9 +9,20 @@ slug: "/projects/r5a-ai-preview"
 
 Connect one or two IP cameras to an R5A and view live video in a LAN browser. Select **开启 AI** (Enable AI) to overlay person boxes, track IDs and a live count. The side panel shows clothing and accessories for the selected feed. All inference runs on the board.
 
-![Video and inference pipeline](/img/r5a-ai-overview.svg)
+## Use case: bus entrance and aisle
 
-*Video and inference pipeline · Illustration, not a capture. Replacement size 1200 × 675 px (16:9).*
+![Camera coverage at the entrance and along the bus aisle](/img/r5a-ai-bus.png)
+
+At a stop, staff can check whether passengers are still boarding and see how crowded the aisle is. Adjust both cameras while the bus is parked.
+
+| Channel | Aim | Check during setup |
+|---|---|---|
+| CH 01 · Entrance | Look down from above the door toward the steps and boarding area | Does the box follow a person through the doorway? |
+| CH 02 · Interior | Look along the aisle, keeping poles and partitions out of the way | Are nearby standing passengers and distant seated passengers marked separately? |
+
+Enable AI independently on each channel. Select the entrance view and click **Sync to HDMI** to show it on the local display. The views can overlap, so adding the two counts will not give the total number of passengers.
+
+![Video and inference pipeline](/img/r5a-ai-overview.svg)
 
 ## Equipment
 

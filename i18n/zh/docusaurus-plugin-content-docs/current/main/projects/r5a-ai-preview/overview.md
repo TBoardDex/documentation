@@ -42,6 +42,8 @@ R5A 通过 GStreamer 拉取 H.264 码流，由 MPP 硬解后等比缩放至 960 
 
 ## 复现路线
 
-1. [接线、准备模型并编译](build.md)。先看见 `R5A build OK`。
-2. [启动、接入摄像头和排障](run.md)。先验证一路，再接入第二路。
-3. 检查双路画面持续更新，再打开 AI 和 HDMI，便于区分视频、推理和显示问题。
+1. [接线并检查环境](build.md)，在离线安装和源码编译中任选一种。
+2. [查看访问码、接入摄像头和排障](run.md)，先验证一路，再接入第二路。
+3. 确认两路都在更新，再开启 AI 和 HDMI 同步。
+
+[独立源码仓库](https://github.com/TBoardDex/r5a-ai-preview) · [v1.0.0 发布页](https://github.com/TBoardDex/r5a-ai-preview/releases/tag/v1.0.0)

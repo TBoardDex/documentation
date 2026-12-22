@@ -39,20 +39,32 @@ ip -br -4 addr
 
 Expect `aarch64`, `librknnrt.so` and `libgstrockchipmpp.so`. The apt packages cover generic dependencies. Obtain the matching RKNN runtime, NPU driver and MPP plugin from the board image or vendor SDK if missing. For monitoring, check `test -r /sys/kernel/debug/rknpu/load && test -w /proc/mpp_service/load_interval && echo OK`.
 
-## 3. Get the example
+## 3. Offline installation (recommended)
+
+Download the [ARM64 offline kit](https://github.com/TBoardDex/r5a-ai-preview/releases/download/v1.0.0/r5a-ai-preview-offline-arm64-v1.0.0.tar.gz) and [SHA256SUMS](https://github.com/TBoardDex/r5a-ai-preview/releases/download/v1.0.0/SHA256SUMS) on a connected computer. Transfer both to an empty directory on the board. The kit includes three RKNN models, the tokenizer, web UI and four ARM64 libraries. Preinstall the runtime dependencies from step 2. Git, compiler tools and model downloads are unnecessary on the target.
+
+Run these commands in that directory. Stop if the checksum fails.
+
+```bash
+grep 'offline-arm64' SHA256SUMS | sha256sum -c - &&
+tar -xzf r5a-ai-preview-offline-arm64-v1.0.0.tar.gz &&
+cd r5a-ai-preview &&
+bash install.sh
+```
+
+The installer selects the board IP. On a multi-interface board, replace the last line with `bash install.sh 192.168.1.50` using the actual IP. Continue directly to [Run and troubleshoot](run.md). If a previous service uses port 8443 the installer exits without replacing it.
+
+The [models archive](https://github.com/TBoardDex/r5a-ai-preview/releases/download/v1.0.0/r5a-ai-preview-models-v1.0.0.tar.gz) and [source archive](https://github.com/TBoardDex/r5a-ai-preview/releases/download/v1.0.0/r5a-ai-preview-source-v1.0.0.tar.gz) use the same checksum file. Both are already included in the offline kit.
+
+## 4. Build from source (optional)
+
+Use a separate working directory. Leave `/opt/r5a-ai-preview` free for installation. Review the [third-party notices](https://github.com/TBoardDex/r5a-ai-preview/blob/v1.0.0/THIRD_PARTY_NOTICES.md). Fetching requires GitHub and Hugging Face access.
 
 ```bash
 cd /opt
-git clone --depth 1 --filter=blob:none --sparse https://github.com/TBoardDex/documentation.git r5a-guide
-cd r5a-guide
-git sparse-checkout set examples/r5a-ai-preview
-cd examples/r5a-ai-preview
-cat README.md
+git clone --depth 1 --branch v1.0.0 https://github.com/TBoardDex/r5a-ai-preview.git r5a-preview-src
+cd r5a-preview-src
 ```
-
-## 4. Fetch and compile
-
-Review upstream terms in the example README first. `fetch.sh` downloads five pinned files from GitHub and Hugging Face and checks SHA-256. The repository includes code and checksums only.
 
 | Upstream file | Destination relative to the example root | Purpose |
 |---|---|---|
@@ -66,10 +78,11 @@ Review upstream terms in the example README first. `fetch.sh` downloads five pin
 sh fetch.sh
 sha256sum -c assets.sha256
 sh build.sh
+bash install.sh
 ```
 
 ```text
-/opt/r5a-guide/examples/r5a-ai-preview/
+/opt/r5a-preview-src/
 ├── fetch.sh   build.sh   setup.sh   assets.sha256
 ├── demo.py    bridge.c   bridge.so  rknn_api.h
 ├── textual.rknn   visual.rknn   tokenizer.json
@@ -82,6 +95,4 @@ sh build.sh
 
 Rename the two `model.rknn` files separately if placing them manually. The detector expects nine INT8 NCHW outputs with 64, 80 and 1 channels at each of three scales. An arbitrary replacement can fail initialization.
 
-**Offline installation** — Run step 3 and `sh fetch.sh` on an online Linux host. From the example root, run `tar -czf ../r5a-preview.tar.gz .`. Copy the archive to `/tmp` on the board. Create and enter the root directory shown above, then run `tar -xzf /tmp/r5a-preview.tar.gz`, `sha256sum -c assets.sha256` and `sh build.sh`. Preinstall system and vendor dependencies. Compile on the board.
-
-Once all five files pass and the script prints `R5A build OK`, continue to [Run and troubleshoot](run.md).
+After installation, continue to [Run and troubleshoot](run.md).

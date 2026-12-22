@@ -7,20 +7,16 @@ slug: "/projects/r5a-ai-preview/run"
 
 # 运行与排障
 
-## 1. 生成访问码并启动
+## 1. 检查服务和访问码
 
-在[编译完成](build.md)后，用板卡实际 IPv4 替换示例地址。只在隔离的可信测试网使用。进程以高权限运行，访问码由管理员共享，禁止将端口映射到公网。
+完成[安装](build.md)后，服务已启动并设为开机自启。以下命令在板端以 root 执行。仅在可信隔离局域网内使用，访问码只交给授权管理员。
 
 ```bash
-cd /opt/r5a-guide/examples/r5a-ai-preview
-sh setup.sh 192.168.1.50
+cd /opt/r5a-ai-preview
+systemctl is-active r5a-ai-preview
+openssl x509 -in live/cert.pem -noout -fingerprint -sha256
 cat live/access
-systemd-run --unit=r5a-preview --collect -p WorkingDirectory="$PWD/live" \
-  -p KillMode=control-group -p LimitCORE=0 /usr/bin/python3 panel.py
-systemctl is-active r5a-preview
 ```
-
-`setup.sh` 在 `live/` 创建 `key.pem`、`cert.pem` 和 `access`，已有文件不会被覆盖。记下证书 SHA-256 指纹，单独保管访问码。服务启动后不需要保持 SSH 连接。本例不配置开机自启。
 
 登录框和预览页右上角都可以切换「中文 / English」。浏览器会记住选择。也可以在地址末尾加 `#lang=zh` 或 `#lang=en`，直接打开指定语言。
 
@@ -46,7 +42,7 @@ systemctl is-active r5a-preview
 ip -br -4 addr
 ss -ltn | grep 8443
 ss -tn | grep ':554'
-journalctl -u r5a-preview -n 30 --no-pager
+journalctl -u r5a-ai-preview -n 30 --no-pager
 cat /proc/mpp_service/sessions-summary
 cat /sys/kernel/debug/rknpu/load
 ```
@@ -55,10 +51,14 @@ cat /sys/kernel/debug/rknpu/load
 |---|---|
 | 发现两台，仅一路在线 | 发现与取流是两个步骤。检查失败通道的 IP、账号、路径、编码及 RTSP 权限。首次连接失败后移除该路再添加，保留正常通道。 |
 | 能 ping 通，视频不动 | 先检查 554 端口会话和服务日志。确认摄像头主码流为 H.264，必要时用已设为 H.264 的子码流路径 `/Streaming/Channels/102` 验证。 |
-| 模型初始化失败 | 回示例根目录执行 `sha256sum -c assets.sha256`，核对 5 项和 RKNN 运行库。即使只看原始画面，当前程序也会预加载模型。 |
-| 更换 IP 后证书不匹配 | 停止服务，备份并移走 `live/key.pem` 和 `live/cert.pem`，保留 `access`，用新地址重做第 1 步。 |
+| 模型初始化失败 | 回安装目录执行 `sha256sum -c models.sha256`，核对 4 项和 RKNN 运行库。即使只看原始画面，当前程序也会预加载模型。 |
+| 更换 IP 后证书不匹配 | 停止服务，备份并移走 `live/key.pem` 和 `live/cert.pem`，保留 `access`，在安装目录执行 `sh setup.sh 新IP` 后启动服务。 |
 | 网页正常，HDMI 无画面 | 检查桌面用户 UID 和 Wayland 套接字。其他会话需调整 `live/panel.py` 的 `XDG_RUNTIME_DIR` 和 `WAYLAND_DISPLAY`，重启后再同步。 |
 
-停止示例使用 `systemctl stop r5a-preview`。连接参数仅在内存中，重启后需重新添加摄像头。如果运行前 MPP 采样间隔为 0 且没有其他监控任务，结束后可执行 `echo 0 > /proc/mpp_service/load_interval` 恢复。
+停止示例使用 `systemctl stop r5a-ai-preview`。连接参数仅在内存中，重启后需重新添加摄像头。如果运行前 MPP 采样间隔为 0 且没有其他监控任务，结束后可执行 `echo 0 > /proc/mpp_service/load_interval` 恢复。
 
 **验证范围**：两台实物摄像头同时显示过两路 960 × 576 的网页视频。另用多人测试视频验证标注与属性侧栏。网页预览分辨率和 HDMI 输出分辨率各自独立。
+
+## 卸载
+
+仅在需要卸载时执行 `bash /opt/r5a-ai-preview/uninstall.sh`。原目录会保留为备份，包含访问码和私钥，请妥善保管。

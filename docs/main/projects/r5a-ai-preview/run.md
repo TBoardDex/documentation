@@ -7,20 +7,16 @@ slug: "/projects/r5a-ai-preview/run"
 
 # Run and troubleshoot
 
-## 1. Generate credentials and start
+## 1. Check the service and access code
 
-After the [build](build.md), replace the example IP with the actual board IPv4 address. Use an isolated, trusted test LAN. This privileged sample uses a shared access code. Keep the port off the public Internet.
+[Installation](build.md) starts the service and enables it at boot. Run these commands as root on the board. Use an isolated trusted LAN and share the code only with authorized administrators.
 
 ```bash
-cd /opt/r5a-guide/examples/r5a-ai-preview
-sh setup.sh 192.168.1.50
+cd /opt/r5a-ai-preview
+systemctl is-active r5a-ai-preview
+openssl x509 -in live/cert.pem -noout -fingerprint -sha256
 cat live/access
-systemd-run --unit=r5a-preview --collect -p WorkingDirectory="$PWD/live" \
-  -p KillMode=control-group -p LimitCORE=0 /usr/bin/python3 panel.py
-systemctl is-active r5a-preview
 ```
-
-`setup.sh` creates `key.pem`, `cert.pem` and `access` under `live/` and preserves existing files. Record the certificate SHA-256 fingerprint and protect the access code. The service survives SSH disconnects. It does not start at boot.
 
 Switch between **English** and **中文** in the login dialog or the top-right corner of the preview. The browser remembers your choice. Append `#lang=en` or `#lang=zh` to the board URL to open a specific language.
 
@@ -46,7 +42,7 @@ Switch between **English** and **中文** in the login dialog or the top-right c
 ip -br -4 addr
 ss -ltn | grep 8443
 ss -tn | grep ':554'
-journalctl -u r5a-preview -n 30 --no-pager
+journalctl -u r5a-ai-preview -n 30 --no-pager
 cat /proc/mpp_service/sessions-summary
 cat /sys/kernel/debug/rknpu/load
 ```
@@ -55,10 +51,14 @@ cat /sys/kernel/debug/rknpu/load
 |---|---|
 | Two discovered, one online | Discovery and streaming are separate. Check IP, credentials, path, codec and RTSP permissions. Remove and re-add only the failed channel after a failed first connection. |
 | Ping works but no video | Check port 554 sessions and service logs. Select H.264 on the main stream or test an H.264 substream at `/Streaming/Channels/102`. |
-| Model initialization fails | Run `sha256sum -c assets.sha256` at the example root and verify the runtime. The application preloads models even for raw preview. |
-| Certificate mismatch after IP change | Stop the service, move `live/key.pem` and `live/cert.pem` to a secure backup, keep `access` and repeat step 1 with the new address. |
+| Model initialization fails | Run `sha256sum -c models.sha256` in the installation directory and verify the runtime. The application preloads models even for raw preview. |
+| Certificate mismatch after IP change | Stop the service, move `live/key.pem` and `live/cert.pem` to a secure backup, keep `access` and run `sh setup.sh NEW_IP` in the installation directory and start the service. |
 | Web works but HDMI is blank | Check desktop UID and Wayland socket. For a different session adjust `XDG_RUNTIME_DIR` and `WAYLAND_DISPLAY` in `live/panel.py`, restart and sync again. |
 
-Stop with `systemctl stop r5a-preview`. Camera settings live in memory. Add cameras again after restarting. If MPP sampling was initially disabled and no other monitor uses it, restore it with `echo 0 > /proc/mpp_service/load_interval` after stopping.
+Stop with `systemctl stop r5a-ai-preview`. Camera settings live in memory. Add cameras again after restarting. If MPP sampling was initially disabled and no other monitor uses it, restore it with `echo 0 > /proc/mpp_service/load_interval` after stopping.
 
 **Verification** — Two physical cameras delivered concurrent 960 × 576 web previews. A separate multi-person test clip exercised overlays and attribute cards. HDMI resolution is independent of browser preview resolution.
+
+## Uninstall
+
+Run `bash /opt/r5a-ai-preview/uninstall.sh` only to uninstall. Protect the retained backup under `/opt` because it contains the access code and private key.

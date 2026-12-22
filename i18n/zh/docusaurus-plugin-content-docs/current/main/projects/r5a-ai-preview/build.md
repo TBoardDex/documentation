@@ -39,20 +39,32 @@ ip -br -4 addr
 
 确认架构为 `aarch64`、能找到 `librknnrt.so` 和 `libgstrockchipmpp.so`。上述 apt 包只提供通用依赖。若缺少 RKNN 运行库、NPU 驱动或 MPP 插件，先使用带对应组件的板厂镜像或配套 SDK。缺少 `/sys/kernel/debug/rknpu/load` 或 `/proc/mpp_service/load_interval` 会影响监控。可用 `test -r /sys/kernel/debug/rknpu/load && test -w /proc/mpp_service/load_interval && echo OK` 检查。
 
-## 3. 获取示例
+## 3. 离线一键安装（推荐）
+
+在联网电脑下载 [ARM64 离线包](https://github.com/TBoardDex/r5a-ai-preview/releases/download/v1.0.0/r5a-ai-preview-offline-arm64-v1.0.0.tar.gz) 和 [SHA256SUMS](https://github.com/TBoardDex/r5a-ai-preview/releases/download/v1.0.0/SHA256SUMS)，一起复制到板端空目录。离线包已包含三份 RKNN 模型、词表、网页和四个 ARM64 动态库，无需在板端下载模型或编译。第 2 步中的运行环境需事先具备，使用离线包可以跳过 Git 和编译器的安装。
+
+在该目录执行下列命令。若校验失败，请停止安装。
+
+```bash
+grep 'offline-arm64' SHA256SUMS | sha256sum -c - &&
+tar -xzf r5a-ai-preview-offline-arm64-v1.0.0.tar.gz &&
+cd r5a-ai-preview &&
+bash install.sh
+```
+
+安装器自动选择板端 IP。多网卡时可将最后一行换成 `bash install.sh 192.168.1.50`，使用板卡实际地址。安装成功后直接前往[运行与排障](run.md)。如果旧版占用 8443，安装器会退出并保留旧服务。
+
+如需单独获取[模型包](https://github.com/TBoardDex/r5a-ai-preview/releases/download/v1.0.0/r5a-ai-preview-models-v1.0.0.tar.gz)或[源码包](https://github.com/TBoardDex/r5a-ai-preview/releases/download/v1.0.0/r5a-ai-preview-source-v1.0.0.tar.gz)，请使用同一份校验表。完整离线包已包含两者，无需重复下载。
+
+## 4. 从源码构建（可选）
+
+如需修改代码，在板端另建工作目录，避免占用安装目标 `/opt/r5a-ai-preview`。先阅读[第三方资源说明](https://github.com/TBoardDex/r5a-ai-preview/blob/v1.0.0/THIRD_PARTY_NOTICES.md)。下载阶段需要连接 GitHub 和 Hugging Face。
 
 ```bash
 cd /opt
-git clone --depth 1 --filter=blob:none --sparse https://github.com/TBoardDex/documentation.git r5a-guide
-cd r5a-guide
-git sparse-checkout set examples/r5a-ai-preview
-cd examples/r5a-ai-preview
-cat README.md
+git clone --depth 1 --branch v1.0.0 https://github.com/TBoardDex/r5a-ai-preview.git r5a-preview-src
+cd r5a-preview-src
 ```
-
-## 4. 准备模型并编译
-
-先阅读示例 README 中的上游许可。`fetch.sh` 从上游固定版本下载五个文件并核对 SHA-256。首次下载需要访问 GitHub 和 Hugging Face。仓库仅提供代码和校验清单。
 
 | 上游文件 | 放置位置（相对示例根目录） | 用途 |
 |---|---|---|
@@ -66,10 +78,11 @@ cat README.md
 sh fetch.sh
 sha256sum -c assets.sha256
 sh build.sh
+bash install.sh
 ```
 
 ```text
-/opt/r5a-guide/examples/r5a-ai-preview/
+/opt/r5a-preview-src/
 ├── fetch.sh   build.sh   setup.sh   assets.sha256
 ├── demo.py    bridge.c   bridge.so  rknn_api.h
 ├── textual.rknn   visual.rknn   tokenizer.json
@@ -82,6 +95,4 @@ sh build.sh
 
 两个 `model.rknn` 同名，手工准备时必须分别重命名。检测器要求 9 个 INT8 NCHW 输出，三个尺度各有 64、80、1 通道。随意替换模型可能导致初始化失败。
 
-**离线部署**：在联网 Linux 电脑上执行第 3 步和 `sh fetch.sh`，从示例根目录运行 `tar -czf ../r5a-preview.tar.gz .`。把压缩包复制到板端 `/tmp`，创建上图的根目录，进入后运行 `tar -xzf /tmp/r5a-preview.tar.gz`、`sha256sum -c assets.sha256` 和 `sh build.sh`。通用依赖和板厂运行库仍须预装。编译必须在板端完成。
-
-看到五个文件校验通过及 `R5A build OK` 后，进入[运行与排障](run.md)。
+安装完成后，进入[运行与排障](run.md)。

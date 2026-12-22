@@ -42,6 +42,8 @@ Track IDs are local to a stream and may change during occlusion or crossing. Att
 
 ## Reproduction path
 
-1. [Connect hardware, prepare models and compile](build.md). Look for `R5A build OK`.
-2. [Start the service, add cameras and troubleshoot](run.md). Start with one camera.
-3. Check that both feeds update before enabling AI and HDMI. This isolates video, inference and display issues.
+1. [Connect the hardware and check prerequisites](build.md). Choose either the offline kit or the source build.
+2. [Retrieve the access code and add cameras](run.md). Start with one camera.
+3. Check motion in both feeds before enabling AI and HDMI.
+
+[Source repository](https://github.com/TBoardDex/r5a-ai-preview) · [v1.0.0 release](https://github.com/TBoardDex/r5a-ai-preview/releases/tag/v1.0.0)

@@ -7,16 +7,9 @@ slug: "/projects"
 
 # Projects
 
-![Projects section overview placeholder 1200 x 675 px](/img/placeholder-1200x675.png)
+[Two-camera AI preview on R5A](r5a-ai-preview/overview.md)
 
-> Image placeholder: **1200 × 675 px** (suggested use: a photo grid of finished
-> projects). Replace it later with a verified image of the same dimensions.
-
-This section collects complete case studies built on TBoard boards — not a
-single interface or a quick-start path, but an end-to-end solution you can
-reproduce: hardware list, wiring, image and driver setup, application code and
-the verified result. Typical examples: edge-AI vision gateways, media players,
-industrial controllers, robot platforms and classroom kits.
+Connect two IP cameras, view live video, person overlays and hardware load in a browser, and mirror one channel to HDMI.
 
 ## How a project is documented
 

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="Arial,sans-serif" fill="#edf6ff">
+<rect x="0" y="0" width="1200" height="675" rx="0" fill="#0c1928"/>
+<text x="52" y="66" font-size="22" fill="#65e7cb">TBOARD    /    R5A     +     RK3588S</text>
+<text x="52" y="136" font-size="44" fill="#edf6ff">From camera to browser</text>
+<path d="M280 270H350V440H280 M350 355H410 M780 355H850V270H920 M850 355V440H920" stroke="#52d6bb" stroke-width="4" fill="none"/>
+<rect x="50" y="210" width="230" height="120" rx="16" fill="#182e45"/>
+<text x="74" y="259" font-size="28" fill="#edf6ff">Camera 1</text>
+<text x="74" y="297" font-size="21" fill="#9bbce0">RTSP / TCP</text>
+<rect x="50" y="380" width="230" height="120" rx="16" fill="#182e45"/>
+<text x="74" y="429" font-size="28" fill="#edf6ff">Camera 2</text>
+<text x="74" y="467" font-size="21" fill="#9bbce0">H.264</text>
+<rect x="920" y="210" width="230" height="120" rx="16" fill="#182e45"/>
+<text x="944" y="259" font-size="28" fill="#edf6ff">Browser</text>
+<text x="944" y="297" font-size="21" fill="#9bbce0">HTTPS :8443</text>
+<rect x="920" y="380" width="230" height="120" rx="16" fill="#182e45"/>
+<text x="944" y="429" font-size="28" fill="#edf6ff">HDMI</text>
+<text x="944" y="467" font-size="21" fill="#9bbce0">Selected feed</text>
+<rect x="410" y="210" width="370" height="290" rx="16" fill="#134543"/>
+<text x="440" y="273" font-size="32" fill="#edf6ff">R5A</text>
+<text x="440" y="333" font-size="23" fill="#edf6ff">MPP     H.264 decode</text>
+<text x="440" y="393" font-size="23" fill="#edf6ff">NPU     Detect + CLIP</text>
+<text x="440" y="453" font-size="23" fill="#edf6ff">Web     JPEG + overlays</text>
+<text x="52" y="627" font-size="18" fill="#91abc6">ILLUSTRATION     /     1200 × 675 px</text></svg>

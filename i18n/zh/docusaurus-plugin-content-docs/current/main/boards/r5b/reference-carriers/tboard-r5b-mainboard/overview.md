@@ -1,21 +1,21 @@
 ---
-title: "Orange Pi CM5 Tablet"
+title: "TBoard-R5B-MainBoard"
 sidebar_label: "概览"
 sidebar_position: 1
-slug: "/r5b-orangepi-cm5-tablet"
+slug: "/tboard-r5b-mainboard"
 ---
 
-# Orange Pi CM5 Tablet
+# TBoard-R5B-MainBoard
 
-**Orange Pi CM5 Tablet** 是用于调试 TBoard R5B 核心板的参考底板。本页内容全部来自
+**TBoard-R5B-MainBoard** 是用于调试 TBoard R5B 核心板的参考底板。本页内容全部来自
 它的设备树，是具体配置，不是设计指导。
 
 R5B 模块本身没有显示、网络、USB、音频和摄像头连接器；这些接口只有在与底板对接后
 才真正可用。
 
-![Orange Pi CM5 Tablet —— 正面标注图](/img/cm5-tablet-front.jpg)
+![TBoard-R5B-MainBoard —— 正面标注图](/img/tboard-r5b-mainboard-front.jpg)
 
-![Orange Pi CM5 Tablet —— 背面](/img/cm5-tablet-back.jpg)
+![TBoard-R5B-MainBoard —— 背面](/img/tboard-r5b-mainboard-back.jpg)
 
 ## 设备树
 
@@ -62,17 +62,17 @@ R5B 模块本身没有显示、网络、USB、音频和摄像头连接器；这�
 | 看门狗 | `&wdt` | 已启用 |
 | eMMC | `&sdhci` | HS400 |
 | microSD | `&sdmmc` | — |
-| 26-pin 排针 | GPIO 扩展 | 见 [26-pin 排针](/r5b-orangepi-cm5-tablet-26pin) |
+| 26-pin 排针 | GPIO 扩展 | 见 [26-pin 排针](/tboard-r5b-mainboard-26pin) |
 
 这块底板的 dts 里**没有 GMAC / 以太网 PHY 节点**：参考底板没有走有线网络；M.2
 插槽是 PCIe NVMe 插槽，不是网口插槽。
 
 ## 本分类下的页面
 
-- [显示](/r5b-orangepi-cm5-tablet-display) —— HDMI、DP 与 MIPI DSI 屏。
-- [音频](/r5b-orangepi-cm5-tablet-audio) —— ES8388 codec 与喇叭功放。
-- [摄像头](/r5b-orangepi-cm5-tablet-camera) —— 三个摄像头座子。
-- [USB / Type-C](/r5b-orangepi-cm5-tablet-usb) —— FUSB302 PD 与 OTG。
-- [网络](/r5b-orangepi-cm5-tablet-network) —— 无线与 NVMe。
-- [电源与存储](/r5b-orangepi-cm5-tablet-power) —— 充电、RTC、存储与其他。
-- [26-pin 排针](/r5b-orangepi-cm5-tablet-26pin) —— GPIO 扩展排针引脚定义。
+- [显示](/tboard-r5b-mainboard-display) —— HDMI、DP 与 MIPI DSI 屏。
+- [音频](/tboard-r5b-mainboard-audio) —— ES8388 codec 与喇叭功放。
+- [摄像头](/tboard-r5b-mainboard-camera) —— 三个摄像头座子。
+- [USB / Type-C](/tboard-r5b-mainboard-usb) —— FUSB302 PD 与 OTG。
+- [网络](/tboard-r5b-mainboard-network) —— 无线与 NVMe。
+- [电源与存储](/tboard-r5b-mainboard-power) —— 充电、RTC、存储与其他。
+- [26-pin 排针](/tboard-r5b-mainboard-26pin) —— GPIO 扩展排针引脚定义。

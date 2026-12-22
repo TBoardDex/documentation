@@ -2,7 +2,7 @@
 title: "音频"
 sidebar_label: "音频"
 sidebar_position: 3
-slug: "/r5b-orangepi-cm5-tablet-audio"
+slug: "/tboard-r5b-mainboard-audio"
 ---
 
 # 音频

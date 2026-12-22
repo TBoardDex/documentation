@@ -2,7 +2,7 @@
 title: "网络"
 sidebar_label: "网络与无线"
 sidebar_position: 6
-slug: "/r5b-orangepi-cm5-tablet-network"
+slug: "/tboard-r5b-mainboard-network"
 ---
 
 # 网络

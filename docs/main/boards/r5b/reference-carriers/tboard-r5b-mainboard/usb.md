@@ -2,7 +2,7 @@
 title: "USB / Type-C"
 sidebar_label: "USB / Type-C"
 sidebar_position: 5
-slug: "/r5b-orangepi-cm5-tablet-usb"
+slug: "/tboard-r5b-mainboard-usb"
 ---
 
 # USB / Type-C

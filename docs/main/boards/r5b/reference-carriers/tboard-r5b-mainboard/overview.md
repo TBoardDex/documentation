@@ -1,13 +1,13 @@
 ---
-title: "Orange Pi CM5 Tablet"
+title: "TBoard-R5B-MainBoard"
 sidebar_label: "Overview"
 sidebar_position: 1
-slug: "/r5b-orangepi-cm5-tablet"
+slug: "/tboard-r5b-mainboard"
 ---
 
-# Orange Pi CM5 Tablet
+# TBoard-R5B-MainBoard
 
-The **Orange Pi CM5 Tablet** is the reference carrier board used to bring up and
+The **TBoard-R5B-MainBoard** is the reference carrier board used to bring up and
 debug the TBoard R5B module. Everything on this page is read from its device
 tree, so the values are concrete, not design guidance.
 
@@ -15,9 +15,9 @@ The R5B module itself has no display, network, USB, audio or camera connectors;
 those interfaces only become usable once the module is mated with a carrier
 board like this one.
 
-![Orange Pi CM5 Tablet — front, annotated](/img/cm5-tablet-front.jpg)
+![TBoard-R5B-MainBoard — front, annotated](/img/tboard-r5b-mainboard-front.jpg)
 
-![Orange Pi CM5 Tablet — back](/img/cm5-tablet-back.jpg)
+![TBoard-R5B-MainBoard — back](/img/tboard-r5b-mainboard-back.jpg)
 
 ## Device tree
 
@@ -65,7 +65,7 @@ The four fragments are included from the top-level dts after the SoC includes
 | Watchdog | `&wdt` | Enabled |
 | eMMC | `&sdhci` | HS400 |
 | microSD | `&sdmmc` | — |
-| 26-pin header | GPIO expansion | See [26-pin header](/r5b-orangepi-cm5-tablet-26pin) |
+| 26-pin header | GPIO expansion | See [26-pin header](/tboard-r5b-mainboard-26pin) |
 
 There is **no GMAC / Ethernet PHY node** in this carrier's dts: wired networking
 is not wired up on this baseboard; the M.2 slot is a PCIe NVMe slot, not an
@@ -73,10 +73,10 @@ Ethernet slot.
 
 ## Pages in this section
 
-- [Display](/r5b-orangepi-cm5-tablet-display) — HDMI, DP and the MIPI DSI panel.
-- [Audio](/r5b-orangepi-cm5-tablet-audio) — ES8388 codec and speaker amps.
-- [Camera](/r5b-orangepi-cm5-tablet-camera) — three camera connectors.
-- [USB / Type-C](/r5b-orangepi-cm5-tablet-usb) — FUSB302 PD and OTG.
-- [Network](/r5b-orangepi-cm5-tablet-network) — wireless and NVMe.
-- [Power & storage](/r5b-orangepi-cm5-tablet-power) — charger, RTC, storage, misc.
-- [26-pin header](/r5b-orangepi-cm5-tablet-26pin) — GPIO expansion header pin definition.
+- [Display](/tboard-r5b-mainboard-display) — HDMI, DP and the MIPI DSI panel.
+- [Audio](/tboard-r5b-mainboard-audio) — ES8388 codec and speaker amps.
+- [Camera](/tboard-r5b-mainboard-camera) — three camera connectors.
+- [USB / Type-C](/tboard-r5b-mainboard-usb) — FUSB302 PD and OTG.
+- [Network](/tboard-r5b-mainboard-network) — wireless and NVMe.
+- [Power & storage](/tboard-r5b-mainboard-power) — charger, RTC, storage, misc.
+- [26-pin header](/tboard-r5b-mainboard-26pin) — GPIO expansion header pin definition.

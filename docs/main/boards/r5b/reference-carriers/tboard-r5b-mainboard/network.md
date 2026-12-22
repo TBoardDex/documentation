@@ -2,7 +2,7 @@
 title: "Network"
 sidebar_label: "Network"
 sidebar_position: 6
-slug: "/r5b-orangepi-cm5-tablet-network"
+slug: "/tboard-r5b-mainboard-network"
 ---
 
 # Network

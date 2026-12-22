@@ -2,7 +2,7 @@
 title: "显示"
 sidebar_label: "显示"
 sidebar_position: 2
-slug: "/r5b-orangepi-cm5-tablet-display"
+slug: "/tboard-r5b-mainboard-display"
 ---
 
 # 显示

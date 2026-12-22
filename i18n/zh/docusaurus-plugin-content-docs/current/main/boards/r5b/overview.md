@@ -94,9 +94,9 @@ HDMI + DP（Type-C alt mode）+ 800×1280 MIPI-DSI 触摸屏、ES8388 音频加�
 两个 IMX219 摄像头、一个全功能 USB-C 口（FUSB302 PD + DP alt mode）、AP6256 Wi-Fi
 / 蓝牙、M.2 NVMe 插槽、电池充电（SC89890）和 RTC。
 
-完整的外设到设备树映射与 DTS 片段见[参考底板](/r5b-orangepi-cm5-tablet)页。
+完整的外设到设备树映射与 DTS 片段见[参考底板](/tboard-r5b-mainboard)页。
 
 ## 相关页面
 
 - [板对板连接器](/r5b-pinout) —— 连接器定义。
-- [参考底板](/r5b-orangepi-cm5-tablet) —— 参考底板的设备树与外设映射。
+- [参考底板](/tboard-r5b-mainboard) —— 参考底板的设备树与外设映射。

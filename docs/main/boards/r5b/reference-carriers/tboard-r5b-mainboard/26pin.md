@@ -1,28 +1,31 @@
 ---
-title: "26-pin 排针"
-sidebar_label: "26-pin 排针"
+title: "26-pin header"
+sidebar_label: "26-pin header"
 sidebar_position: 8
-slug: "/r5b-orangepi-cm5-tablet-26pin"
+slug: "/tboard-r5b-mainboard-26pin"
 ---
 
-# 26-pin 排针
+# 26-pin header
 
-参考底板引出一个 **26-pin GPIO 扩展排针**（`CON1`、`DIP26-254`，2.54 mm 间距）。
-信号定义来自原理图 `OPI CM5 BASE-TABLET_V1_1_SCH.pdf` 第 13 页「EXT I/O」。
+The reference carrier exposes a **26-pin GPIO expansion header** (`CON1`,
+`DIP26-254`, 2.54 mm pitch). Signals are read from the reference schematic,
+sheet 13 "EXT I/O".
 
-电源引脚为 `VCC3V3_OUT`（3.3 V，1 A）与 `VCC5V0_OUT`（5 V，5 A）。所有 IO 引脚
-均为 3.3 V 电平，**不**兼容 5 V。每个 GPIO 引脚都能当作普通 GPIO 使用；信号名
-下方列出的是可选的复用功能。同一引脚同一时刻只能承载一种功能。
+Power pins are `VCC3V3_OUT` (3.3 V, 1 A) and `VCC5V0_OUT` (5 V, 5 A). All IO
+pins are 3.3 V logic and are **not** 5 V tolerant. Every GPIO pin can be used
+as plain GPIO; the functions listed under each signal name are optional muxed
+options. One pin carries one function at a time.
 
-## 引脚定义
+## Pinout
 
-`GPIO no.` 是 Linux 全局（sysfs）编号：`32 × bank + 8 × port + pin`，例如
-GPIO1_B7 = 32×1 + 8×1 + 7 = **47**。复用功能里的 `_M0/_M1/_M2 …` 后缀是编辑
-设备树时使用的引脚复用（pin-mux）编号。
+`GPIO no.` is the Linux global (sysfs) number: `32 × bank + 8 × port + pin`,
+for example GPIO1_B7 = 32×1 + 8×1 + 7 = **47**. The `_M0/_M1/_M2 …` suffix in
+alternate functions is the pin-mux index used when editing the device tree.
 
-奇数引脚在左、偶数引脚在右；每个信号名下方第二行列出了该引脚的复用功能。
+Odd pins on the left, even pins on the right; the second line under each
+signal name lists the pin's alternate functions.
 
-| 信号（奇数） | GPIO no. | 引脚 | 引脚 | GPIO no. | 信号（偶数） |
+| Signal (odd) | GPIO no. | Pin | Pin | GPIO no. | Signal (even) |
 |---:|:---:|:---:|:---:|:---:|:---|
 | <PinFunc kind="power">3V3</PinFunc> | — | <PinNum>1</PinNum> | <PinNum>2</PinNum> | — | <PinFunc kind="power">5V0</PinFunc> |
 | <PinFunc>GPIO1_B7</PinFunc><br/><PinFunc>MIPI_CAMERA2_CLK_M0</PinFunc> · <PinFunc>SPDIF1_TX_M0</PinFunc> · <PinFunc>I2C5_SDA_M3</PinFunc> · <PinFunc>UART1_RX_M1</PinFunc> · <PinFunc>PWM13_M2</PinFunc> | 47 | <PinNum>3</PinNum> | <PinNum>4</PinNum> | — | <PinFunc kind="power">5V0</PinFunc> |
@@ -38,12 +41,12 @@ GPIO1_B7 = 32×1 + 8×1 + 7 = **47**。复用功能里的 `_M0/_M1/_M2 …` 后�
 | <PinFunc>GPIO1_B3</PinFunc><br/><PinFunc>SPI0_CLK_M2</PinFunc> · <PinFunc>UART4_TX_M2</PinFunc> · <PinFunc>PDM1_CLK1_M1</PinFunc> | 43 | <PinNum>23</PinNum> | <PinNum>24</PinNum> | 44 | <PinFunc>GPIO1_B4</PinFunc><br/><PinFunc>SPI0_CS0_M2</PinFunc> · <PinFunc>UART7_RX_M2</PinFunc> · <PinFunc>PDM1_CLK0_M1</PinFunc> |
 | <PinFunc kind="gnd">GND</PinFunc> | — | <PinNum>25</PinNum> | <PinNum>26</PinNum> | 45 | <PinFunc>GPIO1_B5</PinFunc><br/><PinFunc>SPI0_CS1_M2</PinFunc> · <PinFunc>UART7_TX_M2</PinFunc> |
 
-## 引出的总线
+## Buses exposed
 
-| 总线 | 引脚 | GPIO |
+| Bus | Pins | GPIO |
 |---|---|---|
-| I2C5 | 3（SDA）、5（SCL） | GPIO1_B7、GPIO1_B6 |
-| UART6 | 8（TX）、10（RX） | GPIO1_D0、GPIO1_D1 |
-| SPI0 | 19（MOSI）、21（MISO）、23（CLK）、24（CE0）、26（CE1） | GPIO1_B2、GPIO1_B1、GPIO1_B3、GPIO1_B4、GPIO1_B5 |
-| 电源 | 1、17（3.3V）；2、4（5V） | — |
-| 地 | 6、9、14、20、25 | — |
+| I2C5 | 3 (SDA), 5 (SCL) | GPIO1_B7, GPIO1_B6 |
+| UART6 | 8 (TX), 10 (RX) | GPIO1_D0, GPIO1_D1 |
+| SPI0 | 19 (MOSI), 21 (MISO), 23 (CLK), 24 (CE0), 26 (CE1) | GPIO1_B2, GPIO1_B1, GPIO1_B3, GPIO1_B4, GPIO1_B5 |
+| Power | 1, 17 (3.3V); 2, 4 (5V) | — |
+| Ground | 6, 9, 14, 20, 25 | — |

@@ -2,7 +2,7 @@
 title: "Power & storage"
 sidebar_label: "Power"
 sidebar_position: 7
-slug: "/r5b-orangepi-cm5-tablet-power"
+slug: "/tboard-r5b-mainboard-power"
 ---
 
 # Power, storage and misc

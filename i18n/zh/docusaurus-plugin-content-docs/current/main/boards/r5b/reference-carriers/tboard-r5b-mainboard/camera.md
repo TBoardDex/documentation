@@ -2,7 +2,7 @@
 title: "摄像头"
 sidebar_label: "摄像头"
 sidebar_position: 4
-slug: "/r5b-orangepi-cm5-tablet-camera"
+slug: "/tboard-r5b-mainboard-camera"
 ---
 
 # 摄像头
@@ -27,7 +27,7 @@ VCM `dw9714_p1` 对焦。备选的 `ov13850_1@10` 及其 VM149C 镜头在该片�
 `disabled`。
 
 ```dts
-/* 摄像头 1 片段（rk3588s-orangepi-cm5-tablet-camera1.dtsi） */
+/* 摄像头 1 片段（rk3588s-tboard-r5b-mainboard-camera1.dtsi） */
 &csi2_dphy0_hw { status = "okay"; };
 &csi2_dphy0 {
     status = "okay";

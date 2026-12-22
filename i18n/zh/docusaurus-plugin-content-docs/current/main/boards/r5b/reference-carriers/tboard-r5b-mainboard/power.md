@@ -2,7 +2,7 @@
 title: "电源与存储"
 sidebar_label: "电源与存储"
 sidebar_position: 7
-slug: "/r5b-orangepi-cm5-tablet-power"
+slug: "/tboard-r5b-mainboard-power"
 ---
 
 # 电源、存储与其他

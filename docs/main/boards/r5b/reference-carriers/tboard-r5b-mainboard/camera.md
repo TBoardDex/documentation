@@ -2,7 +2,7 @@
 title: "Camera"
 sidebar_label: "Camera"
 sidebar_position: 4
-slug: "/r5b-orangepi-cm5-tablet-camera"
+slug: "/tboard-r5b-mainboard-camera"
 ---
 
 # Camera
@@ -29,7 +29,7 @@ I2C bus. The alternative `ov13850_1@10` and its VM149C lens stay `disabled` in
 the fragment.
 
 ```dts
-/* Camera 1 fragment (rk3588s-orangepi-cm5-tablet-camera1.dtsi) */
+/* Camera 1 fragment (rk3588s-tboard-r5b-mainboard-camera1.dtsi) */
 &csi2_dphy0_hw { status = "okay"; };
 &csi2_dphy0 {
     status = "okay";

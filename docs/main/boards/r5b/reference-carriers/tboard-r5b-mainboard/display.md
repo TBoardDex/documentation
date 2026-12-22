@@ -2,7 +2,7 @@
 title: "Display"
 sidebar_label: "Display"
 sidebar_position: 2
-slug: "/r5b-orangepi-cm5-tablet-display"
+slug: "/tboard-r5b-mainboard-display"
 ---
 
 # Display

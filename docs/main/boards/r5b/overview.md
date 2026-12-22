@@ -113,10 +113,10 @@ alt mode), AP6256 Wi-Fi / Bluetooth, an M.2 NVMe slot, battery charging
 (SC89890) and an RTC.
 
 The complete peripheral-to-device-tree map, with DTS snippets, is on the
-[Reference carrier](/r5b-orangepi-cm5-tablet) page.
+[Reference carrier](/tboard-r5b-mainboard) page.
 
 ## Related pages
 
 - [Board-to-board pinout](/r5b-pinout) — connector definitions.
-- [Reference carrier](/r5b-orangepi-cm5-tablet) — device tree and peripheral map of the
+- [Reference carrier](/tboard-r5b-mainboard) — device tree and peripheral map of the
   reference carrier board.

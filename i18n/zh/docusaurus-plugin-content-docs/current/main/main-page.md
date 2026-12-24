@@ -34,7 +34,7 @@ import HomeShowcase from '@site/src/components/HomeShowcase';
 | [开发板](./tboard-r5a) | 规格参数、连接器、引脚定义与机械尺寸 |
 | [资料下载](./downloads) | 各板卡的硬件设计文件、固件与系统镜像、SDK 源码、工具 |
 | [通用](./common) | 文档约定、共用资料与常见故障排查 |
-| [外围配件](./accessories) | 显示屏、摄像头模组、散热件、扩展板与电源适配器 |
+| [外围配件](./imx219-camera) | 显示屏、摄像头模组、散热件、扩展板与电源适配器 |
 | [Linux](./linux) | Linux 镜像、系统配置与平台服务 |
 | [Android](./android) | Android 镜像、烧录与平台定制 |
 | [其他](./others) | 网络、远程桌面、软件源、文件互传与板卡信息查询 |

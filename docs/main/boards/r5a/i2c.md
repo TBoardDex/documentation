@@ -18,7 +18,7 @@ them.
 | `i2c0` | not on the header | Enabled | CPU big-core rails: `rk8602@0x42` (`vdd_cpu_big0_s0`) and `rk8603@0x43` (`vdd_cpu_big1_s0`) |
 | `i2c1` | 3 (SDA) / 5 (SCL) | Enabled | free — user sensors and displays |
 | `i2c2` | not exposed by default (M4 is 16/18, but the bus is occupied) | Enabled | NPU rail `rk8602@0x42` (`vdd_npu_s0`) |
-| `i2c4` | not on the header (M3 on the DSI connector) | Enabled | Raspberry Pi 7" DSI touchscreen: `lcd@45` (TC358762 bridge) + `touchscreen@38` |
+| `i2c4` | not on the header (M3 on the DSI connector) | Enabled | 7" DSI touchscreen: `lcd@45` (TC358762 bridge) + `touchscreen@38` |
 | `i2c6` | 27 (SDA) / 28 (SCL) | Enabled | HYM8563 RTC at `0x51` |
 | `i2c7` | not on the header | Enabled | ES8316 codec at `0x10` |
 | `i2c8` | M2 (SCL GPIO1_D6 / SDA GPIO1_D7) | Enabled | IMX219 camera at `0x10` |

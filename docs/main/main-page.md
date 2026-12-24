@@ -35,7 +35,7 @@ connectors and pin definitions.
 | [Boards](/tboard-r5a) | Board specifications, connectors, pinout and mechanical data |
 | [Downloads](/downloads) | Every board's hardware design files, firmware / OS images, SDK sources and tools |
 | [Common](/common) | Conventions, shared resources and common troubleshooting |
-| [Accessories](/accessories) | Displays, camera modules, cooling kits, expansion boards and power adapters |
+| [Accessories](/imx219-camera) | Displays, camera modules, cooling kits, expansion boards and power adapters |
 | [Linux](/linux) | Linux images, system configuration and platform services |
 | [Android](/android) | Android images, flashing and platform customisation |
 | [Others](/others) | Network, remote desktop, package sources, file transfer and board information |

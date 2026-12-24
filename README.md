@@ -34,7 +34,7 @@ docs/main/
   projects/                 Projects / 项目案例         (position 3, end-to-end case studies)
   downloads/                Downloads / 资料下载        (position 4)
   common/                   Common / 通用               (position 5, platform-common only)
-  system-sdk/               Accessories / 外围配件      (position 6, overview only)
+  system-sdk/               Accessories / 外围配件      (position 6, imx219-camera.md)
   linux/ android/           system sections             (positions 7–8)
   others/                   Others / 其他               (position 9, overview only)
   licenses/                 Licenses / 许可协议         (position 10, always last)

@@ -25,7 +25,7 @@ lane（`dp-lane-mux = <0 1>`）。
 
 ## MIPI DSI 屏幕
 
-默认镜像已配置一块面板：**树莓派官方 7 英寸 800×480 触摸屏**（TC358762 DSI→DPI
+默认镜像已配置一块面板：**7 英寸 800×480 触摸屏**（TC358762 DSI→DPI
 桥接芯片，不是普通 DCS 面板），由 `panel-raspberrypi-touchscreen.c`
 （`CONFIG_DRM_PANEL_RASPBERRYPI_TOUCHSCREEN`）驱动。它挂在 DSI0（VP3），供电 /
 背光 MCU 与触摸控制器挂在 I2C4（复用 M3）：

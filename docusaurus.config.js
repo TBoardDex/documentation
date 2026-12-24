@@ -151,7 +151,7 @@ const config = {
           {
             title: 'Sections',
             items: [
-              { label: 'Accessories', to: '/accessories' },
+              { label: 'Accessories', to: '/imx219-camera' },
               { label: 'Firmware Images', to: '/firmware-images' },
               { label: 'Others', to: '/others' },
               { label: 'Licenses', to: '/licenses/software' },

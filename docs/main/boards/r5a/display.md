@@ -26,10 +26,10 @@ with two lanes (`dp-lane-mux = <0 1>`).
 
 ## MIPI DSI panel
 
-The stock image ships a preconfigured panel: the **Raspberry Pi official 7"
-800×480 touchscreen** (a TC358762 DSI→DPI bridge, not a plain DCS panel),
-driven by `panel-raspberrypi-touchscreen.c`
-(`CONFIG_DRM_PANEL_RASPBERRYPI_TOUCHSCREEN`). It sits on DSI0 (VP3) with its
+The stock image ships a preconfigured panel: the **7" 800×480 touchscreen**
+(a TC358762 DSI→DPI bridge, not a plain DCS panel), driven by
+`panel-raspberrypi-touchscreen.c` (`CONFIG_DRM_PANEL_RASPBERRYPI_TOUCHSCREEN`).
+It sits on DSI0 (VP3) with its
 power/backlight MCU and touch controller on I2C4 (mux M3):
 
 | Item | Value |

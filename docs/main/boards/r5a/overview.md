@@ -36,7 +36,7 @@ gateways, robotics controllers, and general Linux development.
 | Ethernet | 1× RJ45 — Realtek RTL8111/8168 on PCIe; the interface is `enP4p65s0` |
 | Video out | 1× Micro HDMI (8Kp60), 1× Mini DP (4Kp60) |
 | Camera | 1× MIPI CSI connector (IMX219-compatible modules), ISP up to 48 MP; the stock device tree enables an IMX219 (`rpi-camera-v2`) on I2C8 |
-| Display | 1× MIPI DSI connector (15-pin FFC); the stock device tree enables a Raspberry Pi 7" 800×480 touchscreen on DSI0 |
+| Display | 1× MIPI DSI connector (15-pin FFC); the stock device tree enables a 7" 800×480 touchscreen on DSI0 |
 | USB | 2× USB 3.0, 2× USB 2.0, 1× USB Type-C (power only) |
 | Audio | ES8316 codec, 3.5 mm headset jack (with mic) |
 | 40-pin header | GPIO / UART / I2C / SPI / PWM / CAN, 3.3 V logic (see [40-PIN Pinout](/r5a-pinout)) |
@@ -135,7 +135,7 @@ page:
 | Ethernet | Realtek RTL8111/8168 on PCIe (`r8168`, PCI ID `10ec:8168`); the interface is **`enP4p65s0`**, not `eth0` |
 | Wireless | **AIC8800** on 4-bit SDIO at 50 MHz (`wifi_chip_type = "aic8800"`, SDIO ID `5449:0145`); Bluetooth 5.2 over `uart9m2` |
 | eMMC | `mmcblk0` ≈ 58.2 GiB usable (64 GB module), HS400 |
-| Display | HDMI-A-1 `connected`, DP-1 `disconnected`; DSI0 drives the Raspberry Pi 7" touchscreen (`rpi_panel` on I2C4 `0x45`) |
+| Display | HDMI-A-1 `connected`, DP-1 `disconnected`; DSI0 drives the 7" touchscreen (`rpi_panel` on I2C4 `0x45`) |
 | SPI | `&spi2` hosts the RK806 PMIC (`spi2.0`); no `/dev/spidev*`; SPI0/3/4 disabled |
 | Camera | IMX219 (`rpi-camera-v2`) on I2C8 `0x10` → `csi2_dphy1` → ISP0; `/dev/media*` exposes the `rkcif`/`rkisp` pipeline |
 | LEDs | `led1-r` (red) and `led2-g` (green) |

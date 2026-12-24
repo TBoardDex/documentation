@@ -31,9 +31,9 @@ const PATHS = [
     zh: ['通用', '文档约定、共用资料与常见故障排查。', '1 篇'],
   },
   {
-    to: '/accessories', icon: 'M8 3v6M16 3v6M5 9h14v12H5zM9 14h6',
-    en: ['Accessories', 'Displays, camera modules, cooling kits, expansion boards and power adapters.', '1 page'],
-    zh: ['外围配件', '显示屏、摄像头模组、散热件、扩展板与电源适配器等外围模块。', '1 篇'],
+    to: '/imx219-camera', icon: 'M8 3v6M16 3v6M5 9h14v12H5zM9 14h6',
+    en: ['Accessories', 'Displays, camera modules, cooling kits, expansion boards and power adapters.', '3 pages'],
+    zh: ['外围配件', '显示屏、摄像头模组、散热件、扩展板与电源适配器等外围模块。', '3 篇'],
   },
   {
     to: '/linux', icon: 'M12 3c3 0 5 3 5 6 0 4-2 6-2 9H9c0-3-2-5-2-9 0-3 2-6 5-6zM9 6h1M15 6h1M10 16h4',
@@ -64,7 +64,7 @@ const QUICK_GROUPS = [
       { to: '/quick-start', en: ['R5A (RK3588S)', 'Board quick start'], zh: ['R5A（RK3588S）', '板卡快速上手'] },
       { to: '/projects', en: ['Projects', 'Complete board-based solutions'], zh: ['项目案例', '基于板卡的完整方案'] },
       { to: '/downloads', en: ['Downloads', 'Images, SDK, design files'], zh: ['资料下载', '镜像、SDK、设计文件'] },
-      { to: '/accessories', en: ['Accessories', 'Displays, cameras, cooling'], zh: ['外围配件', '屏幕、摄像头、散热'] },
+      { to: '/imx219-camera', en: ['Accessories', 'Displays, cameras, cooling'], zh: ['外围配件', '屏幕、摄像头、散热'] },
     ],
   },
   {
